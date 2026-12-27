@@ -1,0 +1,12 @@
+ملفات الدورات/
+inbox_images/*
+!inbox_images/.gitkeep
+*.pdf
+*.log
+*.tmp
+__pycache__/
+CNAME
+.surgeignore
+.surge/
+*.py
+!tools/*.py

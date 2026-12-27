@@ -1,0 +1,17 @@
+[
+  {
+    "id": "surgery",
+    "title": "الجراحة العامة",
+    "file": "./data/surgery.json"
+  },
+  {
+    "id": "ent",
+    "title": "الأذنية",
+    "file": "./data/ent.json"
+  },
+  {
+    "id": "endocrine",
+    "title": "الغدية",
+    "file": "./data/endocrine.json"
+  }
+]
