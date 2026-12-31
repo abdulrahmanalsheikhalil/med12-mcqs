@@ -9,99 +9,99 @@
   <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
   <style>
-    /* ==================== الهوية الداكنة المطفية ==================== */
+    /* ==================== الهوية الداكنة الهادئة ==================== */
     :root,
     [data-theme="dark"] {
-      --bg-canvas: #0A0B0D;
-      --bg-surface: #111316;
+      --bg-canvas: #0B0C0E;
+      --bg-surface: #121417;
       --bg-elevated: #171A1F;
       --bg-hover: #1E2229;
-      --bg-stage: #0D0F12;
+      --bg-stage: #0E1013;
 
-      --border: #21252D;
-      --border-strong: #323844;
+      --border: #22262E;
+      --border-strong: #343A46;
 
-      --text-primary: #F2F4F7;
-      --text-secondary: #929AA8;
-      --text-muted: #5F6775;
+      --text-primary: #ECEEF2;
+      --text-secondary: #8E96A4;
+      --text-muted: #5C6472;
 
-      --btn-primary-bg: #F2F4F7;
-      --btn-primary-hover: #DCDFE4;
-      --btn-primary-text: #0A0B0D;
+      --btn-primary-bg: #ECEEF2;
+      --btn-primary-hover: #D8DCE3;
+      --btn-primary-text: #0B0C0E;
 
-      --accent-green: #22C55E;
-      --accent-amber: #E5A024;
-      --accent-red: #E5484D;
-      --accent-blue: #4C8BF5;
+      --accent-green: #389E68;
+      --accent-amber: #C8933B;
+      --accent-red: #C85A60;
+      --accent-blue: #5B86C5;
 
-      --wrong-bg: #1D1316;
-      --wrong-border: #4A232A;
-      --wrong-hover: #28191D;
-      --wrong-text: #F07A82;
+      --wrong-bg: rgba(200, 90, 96, 0.07);
+      --wrong-border: rgba(200, 90, 96, 0.32);
+      --wrong-hover: rgba(200, 90, 96, 0.12);
+      --wrong-text: #D97E83;
 
-      --review-bg: #1C1811;
-      --review-border: #47371D;
-      --review-hover: #272116;
-      --review-text: #E9B65B;
+      --review-bg: rgba(200, 147, 59, 0.08);
+      --review-border: rgba(200, 147, 59, 0.32);
+      --review-hover: rgba(200, 147, 59, 0.14);
+      --review-text: #D7AA5E;
 
-      --select-bg: #121A26;
-      --select-border: #284266;
-      --select-hover: #182334;
-      --select-text: #7EB3F7;
+      --select-bg: rgba(236, 238, 242, 0.05);
+      --select-border: rgba(236, 238, 242, 0.45);
+      --select-hover: rgba(236, 238, 242, 0.09);
+      --select-text: #ECEEF2;
 
-      --correct-bg: #111E18;
-      --correct-border: #1F4734;
-      --correct-hover: #162B22;
-      --correct-text: #5CD493;
+      --correct-bg: rgba(56, 158, 104, 0.07);
+      --correct-border: rgba(56, 158, 104, 0.32);
+      --correct-hover: rgba(56, 158, 104, 0.12);
+      --correct-text: #65BC8D;
 
       --track: #1F232B;
     }
 
-    /* ==================== الثيم الفاتح المطفي ==================== */
+    /* ==================== الثيم الفاتح الورقي الهادئ ==================== */
     [data-theme="light"] {
-      --bg-canvas: #F3F3F0;
+      --bg-canvas: #F5F5F2;
       --bg-surface: #FFFFFF;
-      --bg-elevated: #F7F7F4;
-      --bg-hover: #ECECE7;
-      --bg-stage: #EFEFEB;
+      --bg-elevated: #F8F8F6;
+      --bg-hover: #EFEFEB;
+      --bg-stage: #F1F1ED;
 
-      --border: #E2E1DC;
-      --border-strong: #CCCAC2;
+      --border: #E4E3DE;
+      --border-strong: #CECCC4;
 
-      --text-primary: #111316;
-      --text-secondary: #5B626E;
-      --text-muted: #878E99;
+      --text-primary: #141619;
+      --text-secondary: #5E6570;
+      --text-muted: #8C929D;
 
-      --btn-primary-bg: #111316;
-      --btn-primary-hover: #242830;
+      --btn-primary-bg: #141619;
+      --btn-primary-hover: #2A2E36;
       --btn-primary-text: #FFFFFF;
 
-      --accent-green: #16A34A;
-      --accent-amber: #C98212;
-      --accent-red: #DC2626;
-      --accent-blue: #2563EB;
+      --accent-green: #22804F;
+      --accent-amber: #A9721B;
+      --accent-red: #B44349;
+      --accent-blue: #3462A8;
 
-      --wrong-bg: #FDF2F2;
-      --wrong-border: #F1C9CC;
-      --wrong-hover: #F9E3E5;
-      --wrong-text: #B4232C;
+      --wrong-bg: rgba(180, 67, 73, 0.055);
+      --wrong-border: rgba(180, 67, 73, 0.30);
+      --wrong-hover: rgba(180, 67, 73, 0.10);
+      --wrong-text: #A5383E;
 
-      --review-bg: #FCF7EB;
-      --review-border: #EDD8AD;
-      --review-hover: #F6EBD2;
-      --review-text: #925C08;
+      --review-bg: rgba(169, 114, 27, 0.065);
+      --review-border: rgba(169, 114, 27, 0.30);
+      --review-hover: rgba(169, 114, 27, 0.11);
+      --review-text: #946212;
 
-      --select-bg: #EFF5FC;
-      --select-border: #C4DBF5;
-      --select-hover: #E1ECFA;
-      --select-text: #1B5299;
+      --select-bg: rgba(20, 22, 25, 0.045);
+      --select-border: rgba(20, 22, 25, 0.45);
+      --select-hover: rgba(20, 22, 25, 0.08);
+      --select-text: #141619;
 
-      --correct-bg: #EEF8F2;
-      --correct-border: #BFE3CE;
-      --correct-hover: #DFF2E7;
-      --correct-text: #156A3F;
+      --correct-bg: rgba(34, 128, 79, 0.055);
+      --correct-border: rgba(34, 128, 79, 0.30);
+      --correct-hover: rgba(34, 128, 79, 0.10);
+      --correct-text: #1D7045;
 
-      --track: #E6E5E0;
+      --track: #E7E6E1;
     }
 
     /* ==================== أحجام خط الدراسة ==================== */
@@ -2027,9 +2027,720 @@
 
     @media (max-width: 600px) {
       .hide-xs { display: none !important; }
-      .study-counters { padding: 0 8px; gap: 7px; font-size: 0.72rem; }
-      .question-card { padding: 15px 14px; }
-      .option-row { padding: 6px 6px 6px 10px; gap: 6px; }
+      .question-card { padding: 14px; }
+      .option-row { padding: 6px 8px; gap: 8px; }
+    }
+
+    /* ==================== ترقية الواجهة النظيفة (Minimalist Editorial) ==================== */
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-strong) transparent;
+    }
+    *::-webkit-scrollbar { width: 5px; height: 5px; }
+    *::-webkit-scrollbar-track { background: transparent; }
+    *::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+    *::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+    body.study-locked {
+      overflow: hidden;
+      height: 100dvh;
+    }
+    body.study-locked .app-shell {
+      height: 100dvh;
+      min-height: 0;
+      max-width: 100%;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    /* رأس تحريري نظيف لشاشتَي المواد والمحاضرات */
+    .editorial-header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 18px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .editorial-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .editorial-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .editorial-title {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+    }
+    .editorial-metrics {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+    .editorial-metrics strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+    .metric-sep {
+      width: 1px;
+      height: 12px;
+      background-color: var(--border-strong);
+      display: inline-block;
+    }
+    .editorial-track {
+      width: 100%;
+      max-width: 520px;
+      height: 3px;
+      background-color: var(--track);
+      border-radius: 3px;
+      overflow: hidden;
+      display: flex;
+      gap: 1px;
+    }
+    .subject-card,
+    .lecture-card {
+      border-radius: 10px;
+      box-shadow: none;
+    }
+    .status-chip {
+      background: transparent;
+      border: none;
+      padding: 0;
+      font-size: 0.72rem;
+    }
+    .status-chip.done {
+      background: transparent;
+      border: none;
+      color: var(--correct-text);
+    }
+    .lec-pill-btn {
+      background: transparent;
+      border-color: var(--border);
+    }
+    .lec-pill-btn.wrong-pill {
+      background: transparent;
+      border-color: var(--wrong-border);
+      color: var(--wrong-text);
+    }
+    .lec-pill-btn.review-pill {
+      background: transparent;
+      border-color: var(--review-border);
+      color: var(--review-text);
+    }
+    .config-panel {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      border-radius: 0;
+      padding: 0 0 12px;
+      margin-bottom: 14px;
+    }
+
+    /* شاشة الحل الثابتة (Zero-Scroll Cockpit) */
+    #viewStudy {
+      height: 100dvh;
+      overflow: hidden;
+    }
+    .study-topbar {
+      height: 48px;
+      padding: 0 16px;
+      margin-bottom: 0;
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+      flex-wrap: nowrap;
+    }
+    .study-bar-start {
+      gap: 10px;
+      overflow: hidden;
+    }
+    .study-bar-end {
+      gap: 6px;
+      flex-wrap: nowrap;
+      flex-shrink: 0;
+    }
+    .topbar-ghost {
+      height: 30px;
+      padding: 0 8px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: background-color 0.12s ease, color 0.12s ease;
+      white-space: nowrap;
+    }
+    .topbar-ghost:hover {
+      background-color: var(--bg-hover);
+      color: var(--text-primary);
+    }
+    .topbar-ghost.active {
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+      border-color: var(--border);
+    }
+    .topbar-ghost svg { width: 15px; height: 15px; flex-shrink: 0; }
+
+    .study-meta-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      padding: 0 6px;
+      white-space: nowrap;
+    }
+    .study-meta-inline strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+    .mode-text-tag {
+      font-size: 0.71rem;
+      color: var(--text-muted);
+      padding-right: 8px;
+      border-right: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .mode-text-tag.exam-mode {
+      color: var(--review-text);
+    }
+    .font-controls {
+      height: 28px;
+      border-radius: 6px;
+      background: transparent;
+    }
+    .font-btn { width: 26px; font-size: 0.72rem; color: var(--text-secondary); }
+    .font-btn:hover { color: var(--text-primary); }
+
+    .session-hairline {
+      height: 2px;
+      margin-bottom: 0;
+      border-radius: 0;
+      flex-shrink: 0;
+    }
+    .session-hairline-fill {
+      background-color: var(--text-primary);
+      opacity: 0.7;
+    }
+
+    /* شبكة شاشة الحل + طي الخريطة */
+    .mcq-layout {
+      flex: 1;
+      min-height: 0;
+      height: calc(100dvh - 50px);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+      align-items: stretch;
+      overflow: hidden;
+    }
+    @media (min-width: 1040px) {
+      .mcq-layout {
+        grid-template-columns: minmax(0, 1fr) 268px;
+      }
+      .mcq-layout.nav-collapsed {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .mcq-layout.nav-collapsed .navigator-panel {
+        display: none;
+      }
+    }
+
+    .mcq-main {
+      height: 100%;
+      min-height: 0;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      overflow: hidden;
+    }
+    @media (max-width: 640px) {
+      .mcq-main { padding: 10px 10px 12px; }
+    }
+
+    .question-card {
+      width: 100%;
+      max-width: 780px;
+      max-height: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+      border-radius: 10px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .q-scroll-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 18px 22px 16px;
+    }
+    @media (max-width: 640px) {
+      .q-scroll-body { padding: 14px 14px 12px; }
+    }
+
+    .q-header {
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .q-meta-line {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .q-meta-line strong {
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+    .q-meta-sep { opacity: 0.45; }
+    .q-meta-type {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+    .q-meta-src.hidden-source {
+      font-style: italic;
+      opacity: 0.65;
+    }
+
+    .q-stem {
+      font-weight: 500;
+      line-height: 1.7;
+    }
+    .q-image-wrap {
+      margin-top: 12px;
+      padding: 8px;
+      border-radius: 8px;
+    }
+    .q-image-wrap img { max-height: 240px; }
+
+    /* الخيارات النظيفة (بدون أيقونات أو تلوين صارخ) */
+    .options-list {
+      gap: 7px;
+      margin-top: 14px;
+    }
+    .option-row {
+      background-color: transparent;
+      border: 1px solid var(--border);
+      border-right-width: 3px;
+      border-right-color: transparent;
+      border-radius: 8px;
+      padding: 7px 10px;
+      gap: 10px;
+      align-items: center;
+      transition: background-color 0.12s ease, border-color 0.12s ease, opacity 0.14s ease;
+    }
+    .option-row:hover:not(.locked) {
+      background-color: var(--bg-elevated);
+      border-color: var(--border-strong);
+      border-right-color: var(--border-strong);
+    }
+
+    .option-letter {
+      width: 24px;
+      height: 24px;
+      border-radius: 5px;
+      background-color: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.74rem;
+      font-weight: 600;
+    }
+    .option-text {
+      padding: 3px 0;
+      line-height: 1.55;
+    }
+    .strike-btn {
+      width: 24px;
+      min-height: 24px;
+      opacity: 0;
+      transition: opacity 0.12s ease, color 0.12s ease;
+    }
+    .option-row:hover .strike-btn,
+    .option-row.struck .strike-btn {
+      opacity: 1;
+    }
+    .option-row.struck .strike-btn {
+      background: transparent;
+      border-color: transparent;
+      color: var(--wrong-text);
+    }
+    @media (hover: none) {
+      .strike-btn { opacity: 0.45; }
+    }
+
+    /* التحديد قبل التأكيد */
+    .option-row.is-selected,
+    .option-row.exam-selected {
+      background-color: var(--select-bg);
+      border-color: var(--select-border);
+      border-right-color: var(--text-primary);
+    }
+    .option-row.is-selected .option-letter,
+    .option-row.exam-selected .option-letter {
+      background-color: var(--text-primary);
+      border-color: var(--text-primary);
+      color: var(--bg-canvas);
+    }
+
+    /* الحالات بعد التأكيد (هادئة ونظيفة) */
+    .option-row.is-dimmed {
+      opacity: 0.48;
+    }
+    .option-row.is-correct {
+      background-color: var(--correct-bg);
+      border-color: var(--correct-border);
+      border-right-color: var(--accent-green);
+      opacity: 1;
+    }
+    .option-row.is-correct .option-letter {
+      background-color: transparent;
+      border-color: var(--accent-green);
+      color: var(--correct-text);
+    }
+
+    .option-row.is-wrong {
+      background-color: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      border-right-color: var(--accent-red);
+      opacity: 1;
+    }
+    .option-row.is-wrong .option-letter {
+      background-color: transparent;
+      border-color: var(--accent-red);
+      color: var(--wrong-text);
+    }
+
+    .option-tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      flex-shrink: 0;
+      padding: 0 2px;
+    }
+    .option-row.is-correct .option-tag { color: var(--correct-text); }
+    .option-row.is-wrong .option-tag { color: var(--wrong-text); }
+
+    /* صح وخطأ نظيف */
+    .option-row.tf-option-row {
+      justify-content: space-between;
+      padding: 12px 14px;
+    }
+    .option-row.tf-option-row .option-text {
+      font-weight: 600;
+    }
+
+    /* توصيل نظيف */
+    .matching-bank { padding: 10px; border-radius: 8px; }
+    .matching-row {
+      background: transparent;
+      border: 1px solid var(--border);
+      border-right-width: 3px;
+      border-right-color: transparent;
+      border-radius: 8px;
+      padding: 9px 11px;
+    }
+    .matching-row.is-correct {
+      background-color: var(--correct-bg);
+      border-color: var(--correct-border);
+      border-right-color: var(--accent-green);
+    }
+    .matching-row.is-wrong {
+      background-color: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      border-right-color: var(--accent-red);
+    }
+    .match-chip.selected {
+      background-color: var(--text-primary);
+      border-color: var(--text-primary);
+      color: var(--bg-canvas);
+    }
+    .match-chip.is-correct {
+      background-color: transparent;
+      border-color: var(--accent-green);
+      color: var(--correct-text);
+    }
+    .match-chip.is-wrong {
+      background-color: transparent;
+      border-color: var(--accent-red);
+      color: var(--wrong-text);
+    }
+    .match-status-tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    /* شريط الإجراءات الموحّد أسفل الخيارات مباشرة */
+    .q-action-bar {
+      flex-shrink: 0;
+      border-top: 1px solid var(--border);
+      background-color: var(--bg-surface);
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    @media (max-width: 640px) {
+      .q-action-bar { padding: 8px 10px; gap: 6px; }
+    }
+    .q-action-primary,
+    .q-action-tools {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .q-action-bar .btn-primary {
+      height: 34px;
+      padding: 0 16px;
+      font-size: 0.81rem;
+      border-radius: 7px;
+    }
+    .q-action-bar .btn {
+      height: 34px;
+      padding: 0 11px;
+      font-size: 0.79rem;
+      border-radius: 7px;
+    }
+
+    .quiet-tool-btn {
+      height: 30px;
+      padding: 0 8px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.76rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: background-color 0.12s ease, color 0.12s ease;
+      white-space: nowrap;
+    }
+    .quiet-tool-btn:hover:not(:disabled) {
+      background-color: var(--bg-hover);
+      color: var(--text-primary);
+    }
+    .quiet-tool-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+    .quiet-tool-btn.is-ready {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+    .quiet-tool-btn.is-active-review {
+      color: var(--review-text);
+      font-weight: 600;
+    }
+    .quiet-tool-btn.is-active-wrong {
+      color: var(--wrong-text);
+      font-weight: 600;
+    }
+    .quiet-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background-color: currentColor;
+      display: none;
+    }
+    .quiet-dot.show { display: inline-block; }
+
+    /* خريطة الأسئلة الجانبية الصامتة */
+    .navigator-panel {
+      background-color: var(--bg-surface);
+      padding: 14px 12px;
+      gap: 10px;
+    }
+    @media (min-width: 1040px) {
+      .navigator-panel {
+        border-radius: 0;
+        border: none;
+        border-right: 1px solid var(--border);
+        position: static;
+        height: 100%;
+        max-height: 100%;
+        overflow: hidden;
+      }
+      .nav-close-btn { display: none !important; }
+    }
+    @media (max-width: 1039px) {
+      .navigator-panel {
+        border-radius: 14px 14px 0 0;
+        border: none;
+        border-top: 1px solid var(--border-strong);
+      }
+    }
+    .nav-grid {
+      flex: 1;
+      max-height: none;
+      align-content: start;
+      gap: 5px;
+    }
+    .nav-filter-row {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      border-radius: 0;
+      padding: 0 0 6px;
+      gap: 2px;
+    }
+    .nav-filter-btn {
+      border-radius: 5px;
+      font-size: 0.71rem;
+    }
+    .nav-filter-btn.active {
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+    }
+    .nav-cell {
+      height: 32px;
+      border-radius: 6px;
+      background-color: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+    .nav-cell.current {
+      border: 1.5px solid var(--text-primary);
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+    .nav-cell.answered-exam {
+      background-color: transparent;
+      border-color: var(--border-strong);
+      border-bottom: 2px solid var(--text-secondary);
+      color: var(--text-primary);
+    }
+    .nav-cell.correct {
+      background-color: transparent;
+      border-color: var(--border);
+      border-bottom: 2px solid var(--accent-green);
+      color: var(--text-primary);
+    }
+    .nav-cell.wrong {
+      background-color: transparent;
+      border-color: var(--border);
+      border-bottom: 2px solid var(--accent-red);
+      color: var(--text-primary);
+    }
+    .nav-cell .flag-dot { width: 4px; height: 4px; top: 3px; left: 3px; }
+    .nav-cell .note-dot { width: 4px; height: 4px; bottom: 4px; right: 3px; }
+
+    /* النوافذ المنبثقة للشرح والملاحظة */
+    .modal-backdrop {
+      backdrop-filter: blur(4px);
+      background-color: rgba(0, 0, 0, 0.58);
+    }
+    .modal-card.modal-exp {
+      max-width: 680px;
+      max-height: 82dvh;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-card.modal-note {
+      max-width: 500px;
+      padding: 0;
+      overflow: hidden;
+    }
+    .modal-head-bar {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .modal-head-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .modal-head-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .modal-head-title.is-correct { color: var(--correct-text); }
+    .modal-head-title.is-wrong { color: var(--wrong-text); }
+    .modal-head-sub {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+    }
+    .modal-close-x {
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 1.15rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .modal-close-x:hover {
+      background-color: var(--bg-hover);
+      color: var(--text-primary);
+    }
+    .modal-scroll-body {
+      padding: 18px;
+      overflow-y: auto;
+      flex: 1;
+      min-height: 0;
+    }
+    .modal-note-body {
+      padding: 16px 18px 18px;
+    }
+    .modal-note-body .note-textarea {
+      min-height: 120px;
+    }
+
+    /* شاشة النتائج داخل شاشة الحل الثابتة */
+    .results-panel.visible {
+      width: calc(100% - 24px);
+      margin: 20px auto;
+      max-height: calc(100dvh - 90px);
+      overflow-y: auto;
     }
   </style>
 </head>
@@ -2048,218 +2759,165 @@
 
     <!-- ==================== 2. شاشة المواد الرئيسية ==================== -->
     <section class="view" id="viewSubjects">
-      <header class="dash-topbar">
-        <div class="telemetry-strip">
-          <span class="tele-pill"><span class="dot dot-blue"></span>الكل <strong id="subTeleTotal">0</strong></span>
-          <span class="tele-pill"><span class="dot dot-green"></span>محلول <strong id="subTeleSolved">0</strong></span>
-          <span class="tele-pill"><span class="dot dot-red"></span>أخطاء <strong id="subTeleWrong">0</strong></span>
-          <span class="tele-pill"><span class="dot dot-amber"></span>للمراجعة <strong id="subTeleReview">0</strong></span>
-        </div>
-
-        <div class="menu-anchor">
-          <button class="btn btn-icon" id="btnSubjectsMenu" title="خيارات">
-            <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="19" r="1.7"/></svg>
-          </button>
-          <div class="dropdown-menu" id="subjectsDropdown">
-            <button class="dropdown-item" id="menuToggleThemeSubjects">
-              <span class="dropdown-item-main">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-                <span>تبديل المظهر</span>
-              </span>
-            </button>
-            <button class="dropdown-item" id="menuAutoRemoveWrongSubjects">
-              <span class="dropdown-item-main">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>إزالة الخطأ عند الحل الصحيح</span>
-              </span>
-              <span class="dropdown-tag" id="tagAutoRemoveSubj">مفعّل</span>
-            </button>
-            <div class="dropdown-sep"></div>
-            <button class="dropdown-item" id="menuExportSubjects">
-              <span class="dropdown-item-main">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                <span>تصدير نسخة احتياطية</span>
-              </span>
-            </button>
-            <button class="dropdown-item" id="menuImportSubjects">
-              <span class="dropdown-item-main">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-                <span>استيراد تقدم محفوظ</span>
-              </span>
-            </button>
-            <div class="dropdown-sep"></div>
-            <button class="dropdown-item danger" id="menuResetAll">
-              <span class="dropdown-item-main">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
-                <span>تصفير سجل كل المواد</span>
-              </span>
-            </button>
-          </div>
-        </div>
-      </header>
-
-      <div class="overview-panel">
-        <div class="overview-left">
-          <div class="overview-head">
-            <h1 class="overview-title">بنك دورات السنة الرابعة</h1>
-            <p class="overview-sub">اختر المادة للانتقال إلى محاضراتها وحل أسئلة الدورات بنظام التدريب الفوري أو محاكاة الامتحان.</p>
+      <div class="editorial-header">
+        <div class="editorial-top">
+          <div>
+            <h1 class="editorial-title">بنك دورات السنة الرابعة</h1>
           </div>
 
-          <div class="segmented-wrap">
-            <div class="segmented-meta">
-              <span id="globalCorrectTxt">صحيح: 0</span>
-              <span id="globalWrongTxt">أخطاء: 0</span>
-              <span id="globalUnsolvedTxt">غير محلول: 0</span>
-            </div>
-            <div class="segmented-bar">
-              <div class="seg-correct" id="globalCorrectBar" style="width:0%"></div>
-              <div class="seg-wrong" id="globalWrongBar" style="width:0%"></div>
+          <div class="menu-anchor">
+            <button class="btn btn-icon" id="btnSubjectsMenu" title="خيارات">
+              <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="19" r="1.7"/></svg>
+            </button>
+            <div class="dropdown-menu" id="subjectsDropdown">
+              <button class="dropdown-item" id="menuToggleThemeSubjects">
+                <span class="dropdown-item-main">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                  <span>تبديل المظهر</span>
+                </span>
+              </button>
+              <button class="dropdown-item" id="menuAutoRemoveWrongSubjects">
+                <span class="dropdown-item-main">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>إزالة الخطأ عند الحل الصحيح</span>
+                </span>
+                <span class="dropdown-tag" id="tagAutoRemoveSubj">مفعّل</span>
+              </button>
+              <div class="dropdown-sep"></div>
+              <button class="dropdown-item" id="menuExportSubjects">
+                <span class="dropdown-item-main">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  <span>تصدير نسخة احتياطية</span>
+                </span>
+              </button>
+              <button class="dropdown-item" id="menuImportSubjects">
+                <span class="dropdown-item-main">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                  <span>استيراد تقدم محفوظ</span>
+                </span>
+              </button>
+              <div class="dropdown-sep"></div>
+              <button class="dropdown-item danger" id="menuResetAll">
+                <span class="dropdown-item-main">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                  <span>تصفير سجل كل المواد</span>
+                </span>
+              </button>
             </div>
           </div>
         </div>
 
-        <div class="gauge-box">
-          <div class="gauge-svg-wrap">
-            <svg class="gauge-svg" viewBox="0 0 100 100">
-              <circle cx="50" cy="50" r="42" fill="none" stroke="var(--track)" stroke-width="7" stroke-dasharray="3 3" />
-              <circle cx="50" cy="50" r="42" fill="none" stroke="var(--accent-green)" stroke-width="7" stroke-linecap="round"
-                      id="globalGaugeArc" stroke-dasharray="263.89" stroke-dashoffset="263.89" style="transition: stroke-dashoffset 0.4s ease;" />
-            </svg>
-            <div class="gauge-center">
-              <span class="gauge-pct" id="globalGaugePct">0%</span>
-              <span class="gauge-lbl">دقة الحل</span>
-            </div>
-          </div>
-          <div class="gauge-details">
-            <span>المواد: <strong id="globalSubjectsCount">0</strong></span>
-            <span>المحلول: <strong id="globalSolvedRatio">0 / 0</strong></span>
-            <span>تم اليوم: <strong id="globalTodayCount">0</strong></span>
-          </div>
+        <div class="editorial-metrics">
+          <span>المحلول <strong id="subTeleSolved">0</strong> / <strong id="subTeleTotal">0</strong></span>
+          <span class="metric-sep"></span>
+          <span>الدقة <strong id="globalGaugePct">0%</strong></span>
+          <span class="metric-sep"></span>
+          <span>أخطاء <strong id="subTeleWrong">0</strong></span>
+          <span class="metric-sep"></span>
+          <span>للمراجعة <strong id="subTeleReview">0</strong></span>
+          <span class="metric-sep"></span>
+          <span>تم اليوم <strong id="globalTodayCount">0</strong></span>
+        </div>
+
+        <div class="editorial-track">
+          <div class="seg-correct" id="globalCorrectBar" style="width:0%"></div>
+          <div class="seg-wrong" id="globalWrongBar" style="width:0%"></div>
         </div>
       </div>
 
-      <div class="section-label">المواد الدراسية</div>
       <div class="subjects-grid" id="subjectsGrid"></div>
     </section>
 
     <!-- ==================== 3. لوحة المادة والمحاضرات ==================== -->
     <section class="view" id="viewHome">
-      <header class="dash-topbar">
-        <div class="topbar-start">
-          <button class="btn" id="btnBackSubjects" title="العودة للمواد">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
-            <span>المواد</span>
+      <div class="editorial-header">
+        <div class="editorial-top">
+          <div class="editorial-title-row">
+            <button class="btn" id="btnBackSubjects" title="العودة للمواد">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+              <span>المواد</span>
+            </button>
+            <h1 class="editorial-title" id="mainSubjectTitle">المادة</h1>
+          </div>
+
+          <div class="menu-anchor">
+            <button class="btn btn-icon" id="btnHomeMenu" title="خيارات">
+              <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="19" r="1.7"/></svg>
+            </button>
+            <div class="dropdown-menu" id="homeDropdown">
+              <button class="dropdown-item" id="menuToggleThemeHome">
+                <span class="dropdown-item-main">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                  <span>تبديل المظهر</span>
+                </span>
+              </button>
+              <button class="dropdown-item" id="menuAutoRemoveWrongHome">
+                <span class="dropdown-item-main">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>إزالة الخطأ عند الحل الصحيح</span>
+                </span>
+                <span class="dropdown-tag" id="tagAutoRemoveHome">مفعّل</span>
+              </button>
+              <div class="dropdown-sep"></div>
+              <button class="dropdown-item" id="menuExportHome">
+                <span class="dropdown-item-main">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  <span>تصدير نسخة احتياطية</span>
+                </span>
+              </button>
+              <button class="dropdown-item" id="menuImportHome">
+                <span class="dropdown-item-main">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                  <span>استيراد تقدم محفوظ</span>
+                </span>
+              </button>
+              <div class="dropdown-sep"></div>
+              <button class="dropdown-item danger" id="menuResetHome">
+                <span class="dropdown-item-main">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                  <span>تصفير تقدم هذه المادة</span>
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="editorial-metrics">
+          <span>المحلول <strong id="teleSolved">0</strong> / <strong id="teleTotal">0</strong></span>
+          <span class="metric-sep"></span>
+          <span>الدقة <strong id="gaugePct">0%</strong></span>
+          <span class="metric-sep"></span>
+          <span>أخطاء <strong id="teleWrong">0</strong></span>
+          <span class="metric-sep"></span>
+          <span>للمراجعة <strong id="teleReview">0</strong></span>
+          <span class="metric-sep"></span>
+          <span>ملاحظات <strong id="gaugeNotesCount">0</strong></span>
+        </div>
+
+        <div class="editorial-track">
+          <div class="seg-correct" id="segCorrectBar" style="width:0%"></div>
+          <div class="seg-wrong" id="segWrongBar" style="width:0%"></div>
+        </div>
+
+        <div class="overview-actions">
+          <button class="btn-primary" id="btnStartAllSubject" style="height:36px;">
+            <span>حل كل المادة</span>
           </button>
-          <div class="telemetry-strip">
-            <span class="tele-pill"><span class="dot dot-blue"></span>الكل <strong id="teleTotal">0</strong></span>
-            <span class="tele-pill"><span class="dot dot-green"></span>محلول <strong id="teleSolved">0</strong></span>
-            <span class="tele-pill"><span class="dot dot-red"></span>أخطاء <strong id="teleWrong">0</strong></span>
-            <span class="tele-pill"><span class="dot dot-amber"></span>للمراجعة <strong id="teleReview">0</strong></span>
-          </div>
-        </div>
-
-        <div class="menu-anchor">
-          <button class="btn btn-icon" id="btnHomeMenu" title="خيارات">
-            <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="19" r="1.7"/></svg>
+          <button class="btn" id="btnStartUnsolvedSubject">
+            <span>غير المحلولة</span>
+            <span class="count-badge" id="cntSubjUnsolved">0</span>
           </button>
-          <div class="dropdown-menu" id="homeDropdown">
-            <button class="dropdown-item" id="menuToggleThemeHome">
-              <span class="dropdown-item-main">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-                <span>تبديل المظهر</span>
-              </span>
-            </button>
-            <button class="dropdown-item" id="menuAutoRemoveWrongHome">
-              <span class="dropdown-item-main">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>إزالة الخطأ عند الحل الصحيح</span>
-              </span>
-              <span class="dropdown-tag" id="tagAutoRemoveHome">مفعّل</span>
-            </button>
-            <div class="dropdown-sep"></div>
-            <button class="dropdown-item" id="menuExportHome">
-              <span class="dropdown-item-main">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                <span>تصدير نسخة احتياطية</span>
-              </span>
-            </button>
-            <button class="dropdown-item" id="menuImportHome">
-              <span class="dropdown-item-main">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-                <span>استيراد تقدم محفوظ</span>
-              </span>
-            </button>
-            <div class="dropdown-sep"></div>
-            <button class="dropdown-item danger" id="menuResetHome">
-              <span class="dropdown-item-main">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
-                <span>تصفير تقدم هذه المادة</span>
-              </span>
-            </button>
-          </div>
-        </div>
-      </header>
-
-      <div class="overview-panel">
-        <div class="overview-left">
-          <div class="overview-head">
-            <h1 class="overview-title" id="mainSubjectTitle">المادة</h1>
-            <p class="overview-sub" id="mainSubjectSubtitle">اضبط إعدادات الجلسة أدناه، ثم اختر محاضرة محددة أو ادمج عدة محاضرات أو راجع أخطاءك.</p>
-          </div>
-
-          <div class="segmented-wrap">
-            <div class="segmented-meta">
-              <span id="segCorrectTxt">صحيح: 0</span>
-              <span id="segWrongTxt">أخطاء: 0</span>
-              <span id="segUnsolvedTxt">غير محلول: 0</span>
-            </div>
-            <div class="segmented-bar">
-              <div class="seg-correct" id="segCorrectBar" style="width:0%"></div>
-              <div class="seg-wrong" id="segWrongBar" style="width:0%"></div>
-            </div>
-          </div>
-
-          <div class="overview-actions">
-            <button class="btn-primary" id="btnStartAllSubject">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-              <span>حل كل المادة</span>
-            </button>
-            <button class="btn" id="btnStartUnsolvedSubject" style="height:40px;">
-              <span>غير المحلولة</span>
-              <span class="count-badge" id="cntSubjUnsolved">0</span>
-            </button>
-            <button class="btn btn-wrong-tint" id="btnStartWrongSubject" style="height:40px;">
-              <span>أسئلة قد أخطأت بها</span>
-              <span class="count-badge" id="cntSubjWrong">0</span>
-            </button>
-            <button class="btn btn-review-tint" id="btnStartReviewSubject" style="height:40px;">
-              <span>أسئلة للمراجعة</span>
-              <span class="count-badge" id="cntSubjReview">0</span>
-            </button>
-            <button class="btn" id="btnToggleSelect" style="height:40px;">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><polyline points="14 17.5 16.5 20 21 15"/></svg>
-              <span>دمج محاضرات</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="gauge-box">
-          <div class="gauge-svg-wrap">
-            <svg class="gauge-svg" viewBox="0 0 100 100">
-              <circle cx="50" cy="50" r="42" fill="none" stroke="var(--track)" stroke-width="7" stroke-dasharray="3 3" />
-              <circle cx="50" cy="50" r="42" fill="none" stroke="var(--accent-green)" stroke-width="7" stroke-linecap="round"
-                      id="gaugeArc" stroke-dasharray="263.89" stroke-dashoffset="263.89" style="transition: stroke-dashoffset 0.4s ease;" />
-            </svg>
-            <div class="gauge-center">
-              <span class="gauge-pct" id="gaugePct">0%</span>
-              <span class="gauge-lbl">دقة الحل</span>
-            </div>
-          </div>
-          <div class="gauge-details">
-            <span>المحاضرات: <strong id="gaugeLectures">0</strong></span>
-            <span>المحلول: <strong id="gaugeSolvedRatio">0 / 0</strong></span>
-            <span>الملاحظات: <strong id="gaugeNotesCount">0</strong></span>
-          </div>
+          <button class="btn" id="btnStartWrongSubject">
+            <span>الأخطاء</span>
+            <span class="count-badge" id="cntSubjWrong">0</span>
+          </button>
+          <button class="btn" id="btnStartReviewSubject">
+            <span>للمراجعة</span>
+            <span class="count-badge" id="cntSubjReview">0</span>
+          </button>
+          <button class="btn" id="btnToggleSelect">
+            <span>دمج محاضرات</span>
+          </button>
         </div>
       </div>
 
@@ -2268,8 +2926,8 @@
         <div class="config-group">
           <span class="config-label">الوضع:</span>
           <div class="seg-control" id="cfgModeGroup">
-            <button class="seg-btn active" data-mode="tutor">تدريب فوري</button>
-            <button class="seg-btn" data-mode="exam">محاكاة امتحان</button>
+            <button class="seg-btn active" data-mode="tutor">تدريب</button>
+            <button class="seg-btn" data-mode="exam">امتحان</button>
           </div>
         </div>
 
@@ -2277,9 +2935,9 @@
           <span class="config-label">الخلط:</span>
           <div class="seg-control" id="cfgShuffleGroup">
             <button class="seg-btn active" data-shuffle="none">الأصلي</button>
-            <button class="seg-btn" data-shuffle="questions">الأسئلة فقط</button>
-            <button class="seg-btn" data-shuffle="options">الخيارات فقط</button>
-            <button class="seg-btn" data-shuffle="both">الأسئلة والخيارات</button>
+            <button class="seg-btn" data-shuffle="questions">الأسئلة</button>
+            <button class="seg-btn" data-shuffle="options">الخيارات</button>
+            <button class="seg-btn" data-shuffle="both">الكل</button>
           </div>
         </div>
 
@@ -2288,7 +2946,7 @@
             <span class="toggle-indicator">
               <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
             </span>
-            <span>إخفاء اسم الدورة أثناء الحل</span>
+            <span>إخفاء اسم الدورة</span>
           </button>
         </div>
       </div>
@@ -2313,39 +2971,38 @@
     <section class="view" id="viewStudy">
       <header class="study-topbar">
         <div class="study-bar-start">
-          <button class="btn" id="btnBackHome" title="العودة للمحاضرات">
+          <button class="topbar-ghost" id="btnBackHome" title="العودة للمحاضرات">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
             <span class="hide-xs">المحاضرات</span>
           </button>
           <span class="study-deck-name" id="studySessionTitle">الجلسة</span>
-          <span class="mode-badge" id="studyModeBadge">تدريب فوري</span>
+          <span class="mode-text-tag hide-xs" id="studyModeBadge">تدريب</span>
         </div>
 
         <div class="study-bar-end">
-          <div class="study-counters">
-            <span class="sc-item"><strong id="scProgress">1 / 1</strong></span>
-            <span class="sc-item" id="scCorrectWrap"><span class="dot dot-green"></span><strong id="scCorrect">0</strong></span>
-            <span class="sc-item" id="scWrongWrap"><span class="dot dot-red"></span><strong id="scWrong">0</strong></span>
+          <div class="study-meta-inline">
+            <strong id="scProgress">1 / 1</strong>
+            <span id="scCorrectWrap" style="color:var(--correct-text);">صح <span id="scCorrect">0</span></span>
+            <span id="scWrongWrap" style="color:var(--wrong-text);">خطأ <span id="scWrong">0</span></span>
           </div>
 
-          <button class="timer-pill" id="btnTimerToggle" title="إيقاف/استئناف المؤقت">
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <button class="topbar-ghost" id="btnTimerToggle" title="إيقاف/استئناف المؤقت">
             <span id="timerText">00:00</span>
           </button>
 
-          <div class="font-controls" title="حجم الخط">
+          <div class="font-controls hide-xs" title="حجم الخط">
             <button class="font-btn" id="btnFontDec">A-</button>
             <span class="font-sep"></span>
             <button class="font-btn" id="btnFontInc">A+</button>
           </div>
 
-          <button class="btn btn-mobile-nav" id="btnOpenNavMobile" title="خريطة الأسئلة">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <button class="topbar-ghost" id="btnToggleNav" title="إظهار / إخفاء خريطة الأسئلة (M)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
             <span class="hide-xs">الخريطة</span>
           </button>
 
           <div class="menu-anchor">
-            <button class="btn btn-icon" id="btnStudyMenu" title="خيارات">
+            <button class="topbar-ghost" id="btnStudyMenu" title="خيارات" style="padding:0 6px;">
               <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="19" r="1.7"/></svg>
             </button>
             <div class="dropdown-menu" id="studyDropdown">
@@ -2375,76 +3032,57 @@
       <div class="mcq-layout" id="mcqWorkspace">
         <div class="mcq-main">
           <div class="question-card">
-            <div class="q-header">
-              <div class="q-meta-tags">
-                <span class="q-num-badge" id="qNumberBadge">سؤال 1</span>
-                <span class="q-type-badge" id="qTypeBadge" style="display:none;"></span>
-                <span class="q-source-badge" id="qLectureBadge">المحاضرة</span>
-                <span class="q-source-badge" id="qSourceBadge">المصدر</span>
+            <div class="q-scroll-body" id="qScrollBody">
+              <div class="q-header">
+                <div class="q-meta-line">
+                  <strong id="qNumberBadge">سؤال 1</strong>
+                  <span class="q-meta-sep" id="qTypeSep" style="display:none;">·</span>
+                  <span class="q-meta-type" id="qTypeBadge" style="display:none;"></span>
+                  <span class="q-meta-sep" id="qLecSep" style="display:none;">·</span>
+                  <span class="q-meta-src" id="qLectureBadge" style="display:none;"></span>
+                  <span class="q-meta-sep" id="qSrcSep" style="display:none;">·</span>
+                  <span class="q-meta-src" id="qSourceBadge" style="display:none;"></span>
+                </div>
               </div>
 
-              <div class="q-header-actions">
-                <button class="btn btn-sm" id="btnToggleWrongManual" title="إضافة أو إزالة من قائمة الأخطاء">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
-                  <span id="txtToggleWrongManual">أخطاء</span>
+              <div class="q-stem" id="qStem" dir="auto"></div>
+
+              <div class="q-image-wrap" id="qImageWrap" style="display:none;">
+                <button class="q-img-zoom-chip" id="btnZoomQImg" type="button">تكبير (Z)</button>
+                <img id="qImageEl" alt="صورة السؤال" />
+              </div>
+
+              <div class="options-list" id="optionsList"></div>
+            </div>
+
+            <!-- شريط الإجراءات الموحّد مباشرة أسفل السؤال -->
+            <div class="q-action-bar">
+              <div class="q-action-primary">
+                <button class="btn-primary" id="btnPrimaryAction" type="button">
+                  <span id="txtPrimaryAction">تأكيد الإجابة</span>
                 </button>
-                <button class="btn btn-sm" id="btnToggleReview" title="إضافة لقائمة أسئلة للمراجعة (F)">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                <button class="btn" id="btnPrevQ" type="button">السابق</button>
+                <button class="quiet-tool-btn" id="btnSkipQ" type="button" style="display:none;">تخطي</button>
+                <button class="btn" id="btnFinishSession" type="button" style="display:none;">إنهاء الامتحان</button>
+                <button class="btn" id="btnBackToResults" type="button" style="display:none;">ملخص النتيجة</button>
+              </div>
+
+              <div class="q-action-tools">
+                <button class="quiet-tool-btn" id="btnOpenExpModal" type="button" title="عرض الشرح (E)" disabled>
+                  <span class="quiet-dot" id="expBadgeDot"></span>
+                  <span id="txtOpenExpModal">الشرح</span>
+                </button>
+                <button class="quiet-tool-btn" id="btnOpenNoteModal" type="button" title="ملاحظة شخصية (N)">
+                  <span class="quiet-dot" id="noteBadgeDot"></span>
+                  <span>ملاحظة</span>
+                </button>
+                <button class="quiet-tool-btn" id="btnToggleReview" type="button" title="إضافة للمراجعة (F)">
                   <span id="txtToggleReview">للمراجعة</span>
                 </button>
+                <button class="quiet-tool-btn" id="btnToggleWrongManual" type="button" title="إضافة أو إزالة من الأخطاء">
+                  <span id="txtToggleWrongManual">أخطاء</span>
+                </button>
               </div>
-            </div>
-
-            <div class="q-stem" id="qStem" dir="auto"></div>
-
-            <div class="q-image-wrap" id="qImageWrap" style="display:none;">
-              <button class="q-img-zoom-chip" id="btnZoomQImg" type="button">تكبير (Z)</button>
-              <img id="qImageEl" alt="صورة السؤال" />
-            </div>
-
-            <div class="options-list" id="optionsList"></div>
-          </div>
-
-          <!-- التعليل / الشرح -->
-          <div class="explanation-box" id="explanationBox">
-            <div class="exp-title">
-              <span id="expStatusLabel">التعليل والشرح</span>
-              <span id="expSourceReveal" style="font-weight:500; font-size:0.74rem;"></span>
-            </div>
-            <div class="exp-body" id="explanationBody" dir="auto"></div>
-            <div class="exp-images" id="expImages" style="display:none; flex-direction:column; gap:10px; margin-top:10px;"></div>
-          </div>
-
-          <!-- الملاحظة الشخصية -->
-          <div class="note-card">
-            <div class="note-header" id="noteHeaderToggle">
-              <span class="note-title">
-                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-                <span id="noteHeaderLabel">ملاحظة شخصية لهذا السؤال</span>
-              </span>
-              <span class="note-saved-badge" id="noteSavedBadge">تم الحفظ</span>
-            </div>
-            <div class="note-body" id="noteBodyWrap">
-              <textarea class="note-textarea" id="noteTextarea" placeholder="اكتب مفتاح حل أو تذكيراً سريعاً يظهر لك في كل مرة يمرّ فيها هذا السؤال..."></textarea>
-            </div>
-          </div>
-
-          <!-- أزرار التنقل -->
-          <div class="study-nav-bar">
-            <div class="study-nav-group">
-              <button class="btn" id="btnPrevQ">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
-                <span>السابق</span>
-              </button>
-            </div>
-
-            <div class="study-nav-group">
-              <button class="btn btn-review-tint" id="btnFinishSession" style="display:none;">إنهاء وتصحيح الامتحان</button>
-              <button class="btn btn-select-tint" id="btnBackToResults" style="display:none;">العودة لملخص النتيجة</button>
-              <button class="btn-primary" id="btnNextQ" style="height:38px;">
-                <span id="txtNextQ">التالي</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
-              </button>
             </div>
           </div>
         </div>
@@ -2452,20 +3090,13 @@
         <!-- خريطة الأسئلة -->
         <aside class="navigator-panel" id="navigatorPanel">
           <div class="nav-head">
-            <span class="nav-title">خريطة الأسئلة</span>
+            <span class="nav-title">الأسئلة</span>
             <button class="btn btn-sm nav-close-btn" id="btnCloseNavMobile">إغلاق</button>
-          </div>
-
-          <div class="nav-legend">
-            <span><span class="dot dot-green"></span>صحيح</span>
-            <span><span class="dot dot-red"></span>خطأ</span>
-            <span><span class="dot dot-amber"></span>للمراجعة</span>
-            <span><span class="dot dot-blue"></span>ملاحظة</span>
           </div>
 
           <div class="nav-filter-row" id="navFilterRow">
             <button class="nav-filter-btn active" data-nflt="all">الكل</button>
-            <button class="nav-filter-btn" data-nflt="review">للمراجعة</button>
+            <button class="nav-filter-btn" data-nflt="review">مراجعة</button>
             <button class="nav-filter-btn" data-nflt="wrong">أخطاء</button>
             <button class="nav-filter-btn" data-nflt="unanswered">بلا حل</button>
           </div>
@@ -2548,6 +3179,39 @@
     </div>
   </div>
 
+  <!-- نافذة الشرح المنبثقة -->
+  <div class="modal-backdrop" id="explanationModal">
+    <div class="modal-card modal-exp">
+      <div class="modal-head-bar">
+        <div class="modal-head-meta">
+          <span class="modal-head-title" id="expStatusLabel">التعليل والشرح</span>
+          <span class="modal-head-sub" id="expSourceReveal"></span>
+        </div>
+        <button class="modal-close-x" id="btnCloseExpModal" type="button" title="إغلاق (Esc)">×</button>
+      </div>
+      <div class="modal-scroll-body">
+        <div class="exp-body" id="explanationBody" dir="auto"></div>
+        <div class="exp-images" id="expImages" style="display:none; flex-direction:column; gap:10px; margin-top:12px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة الملاحظة الشخصية المنبثقة -->
+  <div class="modal-backdrop" id="noteModal">
+    <div class="modal-card modal-note">
+      <div class="modal-head-bar">
+        <div class="modal-head-meta">
+          <span class="modal-head-title">ملاحظة شخصية</span>
+          <span class="note-saved-badge" id="noteSavedBadge">تم الحفظ</span>
+        </div>
+        <button class="modal-close-x" id="btnCloseNoteModal" type="button" title="إغلاق (Esc)">×</button>
+      </div>
+      <div class="modal-note-body">
+        <textarea class="note-textarea" id="noteTextarea" placeholder="اكتب مفتاح حل أو تذكيراً سريعاً يظهر لك في كل مرة يمرّ فيها هذا السؤال..."></textarea>
+      </div>
+    </div>
+  </div>
+
   <!-- نافذة التأكيد العامة -->
   <div class="modal-backdrop" id="confirmModal">
     <div class="modal-card">
@@ -2581,7 +3245,8 @@
         shuffle: 'none',        // 'none' | 'questions' | 'options' | 'both'
         hideSource: false,
         autoRemoveWrong: true,
-        fontSize: 'md'
+        fontSize: 'md',
+        navCollapsed: false
       }
     };
 
@@ -2614,6 +3279,8 @@
     const toastEl = document.getElementById('toastEl');
     const importFileInput = document.getElementById('importFileInput');
 
+    const explanationModal = document.getElementById('explanationModal');
+    const noteModal = document.getElementById('noteModal');
     const confirmModal = document.getElementById('confirmModal');
     const confirmModalTitle = document.getElementById('confirmModalTitle');
     const confirmModalDesc = document.getElementById('confirmModalDesc');
@@ -2721,7 +3388,8 @@
               shuffle: parsed.settings?.shuffle || 'none',
               hideSource: !!parsed.settings?.hideSource,
               autoRemoveWrong: parsed.settings?.autoRemoveWrong !== undefined ? !!parsed.settings.autoRemoveWrong : true,
-              fontSize: FONT_LEVELS.includes(parsed.settings?.fontSize) ? parsed.settings.fontSize : 'md'
+              fontSize: FONT_LEVELS.includes(parsed.settings?.fontSize) ? parsed.settings.fontSize : 'md',
+              navCollapsed: !!parsed.settings?.navCollapsed
             }
           };
         }
@@ -3008,17 +3676,9 @@
       document.getElementById('subTeleReview').textContent = st.reviewBank;
 
       const safeTotal = Math.max(1, st.total);
-      document.getElementById('globalCorrectTxt').textContent = `صحيح: ${st.correct}`;
-      document.getElementById('globalWrongTxt').textContent = `أخطاء: ${st.wrong}`;
-      document.getElementById('globalUnsolvedTxt').textContent = `غير محلول: ${st.unsolved}`;
       document.getElementById('globalCorrectBar').style.width = `${(st.correct / safeTotal) * 100}%`;
       document.getElementById('globalWrongBar').style.width = `${(st.wrong / safeTotal) * 100}%`;
-
-      const circ = 263.89;
-      document.getElementById('globalGaugeArc').style.strokeDashoffset = circ - (circ * st.accuracyPct / 100);
       document.getElementById('globalGaugePct').textContent = `${st.accuracyPct}%`;
-      document.getElementById('globalSubjectsCount').textContent = subjectsCatalog.length;
-      document.getElementById('globalSolvedRatio').textContent = `${st.solved} / ${st.total}`;
       document.getElementById('globalTodayCount').textContent = getTodayCount();
 
       const grid = document.getElementById('subjectsGrid');
@@ -3100,17 +3760,9 @@
       document.getElementById('teleWrong').textContent = st.wrongBank;
       document.getElementById('teleReview').textContent = st.reviewBank;
 
-      document.getElementById('segCorrectTxt').textContent = `صحيح: ${st.correct}`;
-      document.getElementById('segWrongTxt').textContent = `أخطاء: ${st.wrong}`;
-      document.getElementById('segUnsolvedTxt').textContent = `غير محلول: ${st.unsolved}`;
       document.getElementById('segCorrectBar').style.width = `${(st.correct / safeTotal) * 100}%`;
       document.getElementById('segWrongBar').style.width = `${(st.wrong / safeTotal) * 100}%`;
-
-      const circ = 263.89;
-      document.getElementById('gaugeArc').style.strokeDashoffset = circ - (circ * st.accuracyPct / 100);
       document.getElementById('gaugePct').textContent = `${st.accuracyPct}%`;
-      document.getElementById('gaugeLectures').textContent = activeSubject.lectures.length;
-      document.getElementById('gaugeSolvedRatio').textContent = `${st.solved} / ${st.total}`;
       document.getElementById('gaugeNotesCount').textContent = st.notesCount;
 
       document.getElementById('cntSubjUnsolved').textContent = st.unsolved;
@@ -3355,17 +4007,26 @@
 
       document.getElementById('studySessionTitle').textContent = title;
       const badge = document.getElementById('studyModeBadge');
-      badge.textContent = mode === 'exam' ? 'محاكاة امتحان' : 'تدريب فوري';
+      badge.textContent = mode === 'exam' ? 'امتحان' : 'تدريب';
       badge.classList.toggle('exam-mode', mode === 'exam');
 
       document.getElementById('mcqWorkspace').style.display = '';
       document.getElementById('resultsPanel').classList.remove('visible');
 
+      applyNavCollapsedUI();
       startSessionTimer();
       showView('study');
       renderCurrentQuestion();
       renderNavigator();
       updateStudyTopCounters();
+    }
+
+    function applyNavCollapsedUI() {
+      const ws = document.getElementById('mcqWorkspace');
+      const btn = document.getElementById('btnToggleNav');
+      const collapsed = !!appState.settings.navCollapsed;
+      if (ws) ws.classList.toggle('nav-collapsed', collapsed);
+      if (btn) btn.classList.toggle('active', !collapsed);
     }
 
     function startSessionTimer() {
@@ -3406,7 +4067,7 @@
 
       let answered = 0, correct = 0, wrong = 0;
       for (const it of session.items) {
-        if (isItemAnswered(it)) answered++;
+        if (session.mode === 'tutor' ? it.evaluated : isItemAnswered(it)) answered++;
         if (it.evaluated) {
           if (it.isCorrect) correct++;
           else wrong++;
@@ -3432,65 +4093,49 @@
 
       document.getElementById('qNumberBadge').textContent = `سؤال ${session.currentIndex + 1} من ${session.items.length}`;
 
-      // شارة نوع السؤال
+      // سطر البيانات النصي الهادئ أعلى السؤال
       const typeBadge = document.getElementById('qTypeBadge');
+      const typeSep = document.getElementById('qTypeSep');
       if (q.type === 'matching') {
         typeBadge.textContent = 'توصيل';
-        typeBadge.className = 'q-type-badge type-matching';
-        typeBadge.style.display = 'inline-flex';
+        typeBadge.style.display = 'inline';
+        typeSep.style.display = 'inline';
       } else if (q.type === 'tf') {
         typeBadge.textContent = 'صح أم خطأ';
-        typeBadge.className = 'q-type-badge type-tf';
-        typeBadge.style.display = 'inline-flex';
+        typeBadge.style.display = 'inline';
+        typeSep.style.display = 'inline';
       } else {
         typeBadge.style.display = 'none';
+        typeSep.style.display = 'none';
       }
 
-      // شارة المحاضرة
       const lecBadge = document.getElementById('qLectureBadge');
+      const lecSep = document.getElementById('qLecSep');
       if (session.showLectureName && q.lectureTitle) {
-        lecBadge.style.display = 'inline-flex';
-        if (hideSourceNow) {
-          lecBadge.textContent = 'المحاضرة مخفية';
-          lecBadge.classList.add('hidden-source');
-        } else {
-          lecBadge.textContent = q.lectureTitle;
-          lecBadge.classList.remove('hidden-source');
-        }
+        lecBadge.style.display = 'inline';
+        lecSep.style.display = 'inline';
+        lecBadge.textContent = hideSourceNow ? 'المحاضرة مخفية' : q.lectureTitle;
+        lecBadge.classList.toggle('hidden-source', hideSourceNow);
       } else {
         lecBadge.style.display = 'none';
+        lecSep.style.display = 'none';
       }
 
-      // شارة اسم الدورة / المصدر
       const srcBadge = document.getElementById('qSourceBadge');
+      const srcSep = document.getElementById('qSrcSep');
       if (q.source) {
-        srcBadge.style.display = 'inline-flex';
-        if (hideSourceNow) {
-          srcBadge.textContent = 'الدورة مخفية';
-          srcBadge.classList.add('hidden-source');
-        } else {
-          srcBadge.textContent = q.source;
-          srcBadge.classList.remove('hidden-source');
-        }
+        srcBadge.style.display = 'inline';
+        srcSep.style.display = 'inline';
+        srcBadge.textContent = hideSourceNow ? 'الدورة مخفية' : q.source;
+        srcBadge.classList.toggle('hidden-source', hideSourceNow);
       } else {
         srcBadge.style.display = 'none';
+        srcSep.style.display = 'none';
       }
 
-      // أزرار المراجعة والأخطاء اليدوية
-      const isFlagged = !!appState.reviewIds[q.id];
-      const btnRev = document.getElementById('btnToggleReview');
-      btnRev.classList.toggle('btn-review-tint', isFlagged);
-      document.getElementById('txtToggleReview').textContent = isFlagged ? 'في المراجعة' : 'للمراجعة';
-
-      const isWrongMarked = !!appState.wrongIds[q.id];
-      const btnWr = document.getElementById('btnToggleWrongManual');
-      btnWr.classList.toggle('btn-wrong-tint', isWrongMarked);
-      document.getElementById('txtToggleWrongManual').textContent = isWrongMarked ? 'في الأخطاء' : 'أخطاء';
-
-      // نص السؤال
+      // نص السؤال وصورته
       document.getElementById('qStem').innerHTML = sanitizeRichHtml(q.question);
 
-      // صورة السؤال إن وجدت
       const imgWrap = document.getElementById('qImageWrap');
       const imgEl = document.getElementById('qImageEl');
       if (q.image) {
@@ -3501,7 +4146,7 @@
         imgWrap.style.display = 'none';
       }
 
-      // عرض الخيارات (توصيل / صح وخطأ / اختيار من متعدد)
+      // عرض الخيارات (توصيل / صح وخطأ / اختيار من متعدد) بأسلوب نظيف وهادئ
       const optsContainer = document.getElementById('optionsList');
       optsContainer.innerHTML = '';
       optsContainer.className = q.type === 'tf' ? 'options-list tf-grid' : 'options-list';
@@ -3510,10 +4155,9 @@
         const wrap = document.createElement('div');
         wrap.className = 'matching-wrap';
 
-        // قائمة العمود المقابل (A, B, C...)
         const bank = document.createElement('div');
         bank.className = 'matching-bank';
-        bank.innerHTML = `<div class="matching-bank-title">قائمة الخيارات (اختر الحرف المناسب لكل بند أدناه)</div>`;
+        bank.innerHTML = `<div class="matching-bank-title">قائمة الخيارات</div>`;
         const bankList = document.createElement('div');
         bankList.className = 'matching-bank-list';
 
@@ -3532,7 +4176,6 @@
         bank.appendChild(bankList);
         wrap.appendChild(bank);
 
-        // البنود المرقّمة المطلوب توصيلها
         const rowsBox = document.createElement('div');
         rowsBox.className = 'matching-rows';
 
@@ -3545,17 +4188,17 @@
           const mRow = document.createElement('div');
           mRow.className = `matching-row${isRowCorrect ? ' is-correct' : isRowWrong ? ' is-wrong' : ''}`;
 
-          const statusSvg = isRowCorrect
-            ? `<span style="color:var(--correct-text); flex-shrink:0;"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></span>`
+          const statusTag = isRowCorrect
+            ? `<span class="match-status-tag" style="color:var(--correct-text);">صحيح</span>`
             : isRowWrong
-              ? `<span style="color:var(--wrong-text); flex-shrink:0;"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>`
+              ? `<span class="match-status-tag" style="color:var(--wrong-text);">خطأ</span>`
               : '';
 
           mRow.innerHTML = `
             <div class="matching-row-head">
               <span class="matching-num">${leftIdx + 1}</span>
               <div class="matching-left-text" dir="auto">${sanitizeRichHtml(leftText)}</div>
-              ${statusSvg}
+              ${statusTag}
             </div>
           `;
 
@@ -3599,19 +4242,6 @@
         });
 
         wrap.appendChild(rowsBox);
-
-        if (session.mode === 'tutor' && !revealDetails) {
-          const matchedCount = item.selectedMap.filter(v => v !== null).length;
-          const submitBar = document.createElement('div');
-          submitBar.className = 'matching-submit-bar';
-          submitBar.innerHTML = `
-            <span class="matching-progress-txt">تم توصيل ${matchedCount} من ${q.pairsLeft.length}</span>
-            <button type="button" class="btn-primary" id="btnCheckMatching" style="height:36px;" ${matchedCount < q.pairsLeft.length ? 'disabled' : ''}>تحقق من التوصيل</button>
-          `;
-          submitBar.querySelector('#btnCheckMatching').addEventListener('click', submitTutorMatching);
-          wrap.appendChild(submitBar);
-        }
-
         optsContainer.appendChild(wrap);
       } else if (q.type === 'tf') {
         item.displayOptionOrder.forEach((origIdx) => {
@@ -3619,26 +4249,27 @@
           const row = document.createElement('div');
           const isChosen = item.selectedOrigIdx === origIdx;
           const isCorrectOpt = origIdx === q.correctIndex;
-          const isTrueOpt = isTrueLabel(optText);
 
           let cls = 'option-row tf-option-row';
           if (revealDetails) {
             cls += ' locked';
             if (isCorrectOpt) cls += ' is-correct';
             else if (isChosen && !isCorrectOpt) cls += ' is-wrong';
-          } else if (session.mode === 'exam' && isChosen) {
-            cls += ' exam-selected';
+            else cls += ' is-dimmed';
+          } else if (isChosen) {
+            cls += ' is-selected';
           }
           row.className = cls;
 
-          const statusIconSvg = isCorrectOpt
-            ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>`
-            : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`;
+          let tagTxt = '';
+          if (revealDetails) {
+            if (isCorrectOpt) tagTxt = 'صحيح';
+            else if (isChosen) tagTxt = 'اختيارك';
+          }
 
           row.innerHTML = `
-            <span class="tf-icon">${isTrueOpt ? '✓' : '✗'}</span>
             <div class="option-text" dir="auto">${sanitizeRichHtml(optText)}</div>
-            <span class="option-status-icon">${statusIconSvg}</span>
+            <span class="option-tag">${tagTxt}</span>
           `;
 
           row.addEventListener('click', () => {
@@ -3661,27 +4292,29 @@
             cls += ' locked';
             if (isCorrectOpt) cls += ' is-correct';
             else if (isChosen && !isCorrectOpt) cls += ' is-wrong';
-          } else if (session.mode === 'exam' && isChosen) {
-            cls += ' exam-selected';
+            else cls += ' is-dimmed';
+          } else if (isChosen) {
+            cls += ' is-selected';
           }
-
           row.className = cls;
 
-          const statusIconSvg = isCorrectOpt
-            ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>`
-            : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`;
+          let tagTxt = '';
+          if (revealDetails) {
+            if (isCorrectOpt) tagTxt = 'صحيح';
+            else if (isChosen) tagTxt = 'اختيارك';
+          }
 
           row.innerHTML = `
-            <button type="button" class="strike-btn" title="شطب / استبعاد هذا الخيار">
+            <span class="option-letter">${LETTERS[dispIdx] || (dispIdx + 1)}</span>
+            <div class="option-text" dir="auto">${sanitizeRichHtml(optText)}</div>
+            <span class="option-tag">${tagTxt}</span>
+            <button type="button" class="strike-btn" title="شطب الخيار (أو زر أيمن)">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M16 4H9a3 3 0 0 0-2.83 4"/>
                 <path d="M14 12a4 4 0 0 1 0 8H6"/>
                 <line x1="4" y1="12" x2="20" y2="12"/>
               </svg>
             </button>
-            <span class="option-letter">${LETTERS[dispIdx] || (dispIdx + 1)}</span>
-            <div class="option-text" dir="auto">${sanitizeRichHtml(optText)}</div>
-            <span class="option-status-icon">${statusIconSvg}</span>
           `;
 
           row.querySelector('.strike-btn').addEventListener('click', (e) => {
@@ -3703,114 +4336,88 @@
         });
       }
 
-      // صندوق التعليل
-      const expBox = document.getElementById('explanationBox');
-      const expStatusLabel = document.getElementById('expStatusLabel');
-      const expSourceReveal = document.getElementById('expSourceReveal');
-      const expBody = document.getElementById('explanationBody');
-
-      if (revealDetails) {
-        expBox.classList.add('visible');
-        expBox.classList.toggle('was-wrong', item.isCorrect === false);
-
-        if (q.type === 'matching') {
-          if (!isItemStarted(item)) {
-            expStatusLabel.textContent = 'لم تتم الإجابة — التوصيل الصحيح محدد بالأخضر';
-          } else if (item.isCorrect) {
-            expStatusLabel.textContent = 'توصيل صحيح بالكامل';
-          } else {
-            const matchedRight = q.correctMap.filter((ans, idx) => item.selectedMap[idx] === ans).length;
-            expStatusLabel.textContent = `توصيل خاطئ (${matchedRight} من ${q.pairsLeft.length} صحيح) — تم تسجيل السؤال في قائمة الأخطاء`;
-          }
-        } else if (item.selectedOrigIdx === null) {
-          expStatusLabel.textContent = 'لم تتم الإجابة — الجواب الصحيح محدد بالأخضر';
-        } else if (item.isCorrect) {
-          expStatusLabel.textContent = 'إجابة صحيحة';
-        } else {
-          expStatusLabel.textContent = 'إجابة خاطئة — تم تسجيل السؤال في قائمة الأخطاء';
-        }
-
-        expSourceReveal.textContent = q.source ? `المصدر: ${q.source}` : '';
-        const hasExpImgs = Array.isArray(q.explanationImages) && q.explanationImages.length > 0;
-        if (q.explanation) {
-          expBody.innerHTML = sanitizeRichHtml(q.explanation);
-        } else if (!hasExpImgs) {
-          expBody.innerHTML = `<span style="color:var(--text-muted);">لا يوجد تعليل نصي مرفق لهذا السؤال.</span>`;
-        } else {
-          expBody.innerHTML = '';
-        }
-
-        // ربط الضغط على أي صورة داخل HTML التعليل بعارض التكبير
-        expBody.querySelectorAll('img').forEach((imgEl) => {
-          imgEl.setAttribute('loading', 'lazy');
-          imgEl.addEventListener('click', () => {
-            const src = imgEl.getAttribute('src') || imgEl.src;
-            if (src) openLightbox(src);
-          });
-        });
-
-        // عرض صور explanationImages مع التكبير
-        const expImagesEl = document.getElementById('expImages');
-        if (expImagesEl) {
-          expImagesEl.innerHTML = '';
-          if (hasExpImgs) {
-            q.explanationImages.forEach((imgSrc) => {
-              const imgEl = document.createElement('img');
-              imgEl.src = imgSrc;
-              imgEl.alt = 'صورة توضيحية للتعليل';
-              imgEl.loading = 'lazy';
-              imgEl.addEventListener('click', () => {
-                if (imgSrc) openLightbox(imgSrc);
-              });
-              expImagesEl.appendChild(imgEl);
-            });
-            expImagesEl.style.display = 'flex';
-          } else {
-            expImagesEl.style.display = 'none';
-          }
-        }
-      } else {
-        expBox.classList.remove('visible');
-      }
-
-      // الملاحظة الشخصية
-      const savedNote = appState.notes[q.id] || '';
-      const noteBody = document.getElementById('noteBodyWrap');
-      const noteTextarea = document.getElementById('noteTextarea');
-      noteTextarea.value = savedNote;
-      document.getElementById('noteHeaderLabel').textContent = savedNote.trim()
-        ? 'ملاحظتك الشخصية لهذا السؤال (محفوظة)'
-        : 'إضافة ملاحظة شخصية لهذا السؤال';
-      noteBody.classList.toggle('open', savedNote.trim().length > 0);
-      document.getElementById('noteSavedBadge').classList.remove('show');
-
-      // أزرار التنقل السفلية
-      document.getElementById('btnPrevQ').disabled = session.currentIndex === 0;
+      // تحديث أزرار شريط الإجراءات الموحّد أسفل الخيارات
       const isLast = session.currentIndex === session.items.length - 1;
+      document.getElementById('btnPrevQ').disabled = session.currentIndex === 0;
 
+      const btnPrimary = document.getElementById('btnPrimaryAction');
+      const txtPrimary = document.getElementById('txtPrimaryAction');
+      const btnSkip = document.getElementById('btnSkipQ');
       const btnFinish = document.getElementById('btnFinishSession');
       const btnBackRes = document.getElementById('btnBackToResults');
-      const btnNext = document.getElementById('btnNextQ');
-      const txtNext = document.getElementById('txtNextQ');
 
       if (session.isReviewingExam) {
+        btnPrimary.disabled = isLast;
+        txtPrimary.textContent = 'السؤال التالي';
+        btnSkip.style.display = 'none';
         btnFinish.style.display = 'none';
         btnBackRes.style.display = 'inline-flex';
-        btnNext.disabled = isLast;
-        txtNext.textContent = 'التالي';
       } else if (session.mode === 'exam') {
+        btnPrimary.disabled = isLast;
+        txtPrimary.textContent = 'السؤال التالي';
+        btnSkip.style.display = 'none';
         btnFinish.style.display = 'inline-flex';
-        btnFinish.textContent = 'إنهاء وتصحيح الامتحان';
+        btnFinish.textContent = 'إنهاء الامتحان';
         btnBackRes.style.display = 'none';
-        btnNext.disabled = isLast;
-        txtNext.textContent = 'التالي';
+      } else if (!item.evaluated) {
+        const readyToConfirm = isItemAnswered(item);
+        btnPrimary.disabled = !readyToConfirm;
+        if (q.type === 'matching' && !readyToConfirm) {
+          const matchedCount = item.selectedMap.filter(v => v !== null).length;
+          txtPrimary.textContent = `تأكيد الإجابة (${matchedCount}/${q.pairsLeft.length})`;
+        } else {
+          txtPrimary.textContent = 'تأكيد الإجابة';
+        }
+        btnSkip.style.display = isLast ? 'none' : 'inline-flex';
+        btnFinish.style.display = 'none';
+        btnBackRes.style.display = 'none';
       } else {
+        btnPrimary.disabled = false;
+        txtPrimary.textContent = isLast ? 'إنهاء وعرض النتيجة' : 'السؤال التالي';
+        btnSkip.style.display = 'none';
         btnFinish.style.display = isLast ? 'none' : 'inline-flex';
-        btnFinish.textContent = 'عرض الملخص';
+        btnFinish.textContent = 'الملخص';
         btnBackRes.style.display = 'none';
-        btnNext.disabled = false;
-        txtNext.textContent = isLast ? 'إنهاء وعرض النتيجة' : 'التالي';
       }
+
+      // زر الشرح المنبثق
+      const hasExpText = !!(q.explanation && q.explanation.trim());
+      const expImgsCount = Array.isArray(q.explanationImages) ? q.explanationImages.length : 0;
+      const hasExpContent = hasExpText || expImgsCount > 0;
+      const btnExp = document.getElementById('btnOpenExpModal');
+      const txtExp = document.getElementById('txtOpenExpModal');
+      const expDot = document.getElementById('expBadgeDot');
+
+      if (!revealDetails) {
+        btnExp.disabled = true;
+        btnExp.classList.remove('is-ready');
+        txtExp.textContent = 'الشرح';
+        expDot.classList.remove('show');
+      } else if (hasExpContent) {
+        btnExp.disabled = false;
+        btnExp.classList.add('is-ready');
+        txtExp.textContent = expImgsCount > 0 ? `الشرح (${expImgsCount})` : 'الشرح';
+        expDot.classList.add('show');
+      } else {
+        btnExp.disabled = true;
+        btnExp.classList.remove('is-ready');
+        txtExp.textContent = 'بلا شرح';
+        expDot.classList.remove('show');
+      }
+
+      // زر الملاحظة + المراجعة + الأخطاء (أزرار نصية هادئة)
+      const hasNote = !!(appState.notes[q.id] && appState.notes[q.id].trim());
+      document.getElementById('noteBadgeDot').classList.toggle('show', hasNote);
+
+      const isFlagged = !!appState.reviewIds[q.id];
+      const btnRev = document.getElementById('btnToggleReview');
+      btnRev.classList.toggle('is-active-review', isFlagged);
+      document.getElementById('txtToggleReview').textContent = isFlagged ? 'في المراجعة' : 'للمراجعة';
+
+      const isWrongMarked = !!appState.wrongIds[q.id];
+      const btnWr = document.getElementById('btnToggleWrongManual');
+      btnWr.classList.toggle('is-active-wrong', isWrongMarked);
+      document.getElementById('txtToggleWrongManual').textContent = isWrongMarked ? 'في الأخطاء' : 'أخطاء';
 
       updateStudyTopCounters();
       renderNavigator();
@@ -3852,34 +4459,146 @@
       return isCorrect;
     }
 
-    function submitTutorMatching() {
-      if (!session) return;
-      const item = session.items[session.currentIndex];
-      if (item.q.type !== 'matching' || item.evaluated) return;
-      if (!isItemAnswered(item)) {
-        showToast('يرجى إكمال توصيل جميع البنود أولاً');
-        return;
-      }
-      item.evaluated = true;
-      item.isCorrect = recordAnswerPersistently(item.q, [...item.selectedMap]);
-      renderCurrentQuestion();
-    }
-
     function selectOption(origIdx) {
       if (!session) return;
       const item = session.items[session.currentIndex];
+      const revealDetails = (session.mode === 'tutor' && item.evaluated) || session.submitted;
+      if (revealDetails) return;
+      item.selectedOrigIdx = origIdx;
+      renderCurrentQuestion();
+    }
 
-      if (session.mode === 'tutor') {
-        if (item.evaluated) return;
-        item.selectedOrigIdx = origIdx;
+    function confirmCurrentAnswer() {
+      if (!session) return;
+      const item = session.items[session.currentIndex];
+      if (session.mode !== 'tutor' || item.evaluated || session.submitted) return;
+
+      if (item.q.type === 'matching') {
+        if (!isItemAnswered(item)) {
+          showToast('يرجى إكمال توصيل جميع البنود أولاً');
+          return;
+        }
         item.evaluated = true;
-        item.isCorrect = recordAnswerPersistently(item.q, origIdx);
-        renderCurrentQuestion();
+        item.isCorrect = recordAnswerPersistently(item.q, [...item.selectedMap]);
       } else {
-        // وضع الامتحان: يسمح بتغيير الاختيار قبل التسليم
-        item.selectedOrigIdx = origIdx;
-        renderCurrentQuestion();
+        if (item.selectedOrigIdx === null) {
+          showToast('اختر إجابة أولاً');
+          return;
+        }
+        item.evaluated = true;
+        item.isCorrect = recordAnswerPersistently(item.q, item.selectedOrigIdx);
       }
+      renderCurrentQuestion();
+    }
+
+    function goToQuestion(idx) {
+      if (!session || idx < 0 || idx >= session.items.length) return;
+      closeExpModal();
+      closeNoteModal();
+      session.currentIndex = idx;
+      renderCurrentQuestion();
+      const sb = document.getElementById('qScrollBody');
+      if (sb) sb.scrollTop = 0;
+    }
+
+    function goNextQuestionOrFinish() {
+      if (!session) return;
+      if (session.currentIndex < session.items.length - 1) {
+        goToQuestion(session.currentIndex + 1);
+      } else if (session.mode === 'tutor' && !session.isReviewingExam) {
+        finalizeSessionAndShowResults();
+      }
+    }
+
+    function openExpModal() {
+      if (!session) return;
+      const item = session.items[session.currentIndex];
+      const q = item.q;
+      const revealDetails = (session.mode === 'tutor' && item.evaluated) || session.submitted;
+      if (!revealDetails) return;
+
+      const expStatusLabel = document.getElementById('expStatusLabel');
+      const expSourceReveal = document.getElementById('expSourceReveal');
+      const expBody = document.getElementById('explanationBody');
+      const expImagesEl = document.getElementById('expImages');
+
+      expStatusLabel.classList.remove('is-correct', 'is-wrong');
+      if (q.type === 'matching') {
+        if (!isItemStarted(item)) {
+          expStatusLabel.textContent = 'لم تتم الإجابة';
+        } else if (item.isCorrect) {
+          expStatusLabel.textContent = 'توصيل صحيح بالكامل';
+          expStatusLabel.classList.add('is-correct');
+        } else {
+          const matchedRight = q.correctMap.filter((ans, idx) => item.selectedMap[idx] === ans).length;
+          expStatusLabel.textContent = `توصيل خاطئ (${matchedRight} من ${q.pairsLeft.length} صحيح)`;
+          expStatusLabel.classList.add('is-wrong');
+        }
+      } else if (item.selectedOrigIdx === null) {
+        expStatusLabel.textContent = 'لم تتم الإجابة';
+      } else if (item.isCorrect) {
+        expStatusLabel.textContent = 'إجابة صحيحة';
+        expStatusLabel.classList.add('is-correct');
+      } else {
+        expStatusLabel.textContent = 'إجابة خاطئة';
+        expStatusLabel.classList.add('is-wrong');
+      }
+
+      expSourceReveal.textContent = q.source ? `المصدر: ${q.source}` : (q.lectureTitle || '');
+
+      const hasExpImgs = Array.isArray(q.explanationImages) && q.explanationImages.length > 0;
+      if (q.explanation) {
+        expBody.innerHTML = sanitizeRichHtml(q.explanation);
+      } else if (!hasExpImgs) {
+        expBody.innerHTML = `<span style="color:var(--text-muted);">لا يوجد تعليل مرفق لهذا السؤال.</span>`;
+      } else {
+        expBody.innerHTML = '';
+      }
+
+      expBody.querySelectorAll('img').forEach((imgEl) => {
+        imgEl.setAttribute('loading', 'lazy');
+        imgEl.addEventListener('click', () => {
+          const src = imgEl.getAttribute('src') || imgEl.src;
+          if (src) openLightbox(src);
+        });
+      });
+
+      expImagesEl.innerHTML = '';
+      if (hasExpImgs) {
+        q.explanationImages.forEach((imgSrc) => {
+          const imgEl = document.createElement('img');
+          imgEl.src = imgSrc;
+          imgEl.alt = 'صورة توضيحية للتعليل';
+          imgEl.loading = 'lazy';
+          imgEl.addEventListener('click', () => {
+            if (imgSrc) openLightbox(imgSrc);
+          });
+          expImagesEl.appendChild(imgEl);
+        });
+        expImagesEl.style.display = 'flex';
+      } else {
+        expImagesEl.style.display = 'none';
+      }
+
+      explanationModal.classList.add('open');
+    }
+
+    function closeExpModal() {
+      if (explanationModal) explanationModal.classList.remove('open');
+    }
+
+    function openNoteModal() {
+      if (!session) return;
+      const qId = session.items[session.currentIndex].q.id;
+      const ta = document.getElementById('noteTextarea');
+      ta.value = appState.notes[qId] || '';
+      document.getElementById('noteSavedBadge').classList.remove('show');
+      noteModal.classList.add('open');
+      setTimeout(() => ta.focus(), 40);
+    }
+
+    function closeNoteModal() {
+      if (noteModal) noteModal.classList.remove('open');
     }
 
     function renderNavigator() {
@@ -3914,10 +4633,8 @@
           ${hasNote ? '<span class="note-dot"></span>' : ''}
         `;
         btn.addEventListener('click', () => {
-          session.currentIndex = idx;
           closeMobileNavigator();
-          renderCurrentQuestion();
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+          goToQuestion(idx);
         });
         grid.appendChild(btn);
       });
@@ -4022,7 +4739,10 @@
       viewSubjects.classList.toggle('active', name === 'subjects');
       viewHome.classList.toggle('active', name === 'home');
       viewStudy.classList.toggle('active', name === 'study');
+      document.body.classList.toggle('study-locked', name === 'study');
       closeMobileNavigator();
+      closeExpModal();
+      closeNoteModal();
       if (name !== 'home') {
         document.getElementById('customDock').classList.remove('open');
       }
@@ -4316,7 +5036,19 @@
     document.getElementById('btnFontDec').addEventListener('click', () => stepFontSize(-1));
     document.getElementById('btnFontInc').addEventListener('click', () => stepFontSize(1));
 
-    document.getElementById('btnOpenNavMobile').addEventListener('click', openMobileNavigator);
+    function toggleNavigator() {
+      if (window.innerWidth >= 1040) {
+        appState.settings.navCollapsed = !appState.settings.navCollapsed;
+        saveState();
+        applyNavCollapsedUI();
+      } else {
+        const panel = document.getElementById('navigatorPanel');
+        if (panel.classList.contains('open')) closeMobileNavigator();
+        else openMobileNavigator();
+      }
+    }
+
+    document.getElementById('btnToggleNav').addEventListener('click', toggleNavigator);
     document.getElementById('btnCloseNavMobile').addEventListener('click', closeMobileNavigator);
     document.getElementById('navBackdrop').addEventListener('click', closeMobileNavigator);
 
@@ -4366,11 +5098,17 @@
       if (src) openLightbox(src);
     });
 
-    // الملاحظة الشخصية
-    document.getElementById('noteHeaderToggle').addEventListener('click', () => {
-      const body = document.getElementById('noteBodyWrap');
-      body.classList.toggle('open');
-      if (body.classList.contains('open')) document.getElementById('noteTextarea').focus();
+    // نافذتا الشرح والملاحظة المنبثقتان
+    document.getElementById('btnOpenExpModal').addEventListener('click', openExpModal);
+    document.getElementById('btnCloseExpModal').addEventListener('click', closeExpModal);
+    explanationModal.addEventListener('click', (e) => {
+      if (e.target === explanationModal) closeExpModal();
+    });
+
+    document.getElementById('btnOpenNoteModal').addEventListener('click', openNoteModal);
+    document.getElementById('btnCloseNoteModal').addEventListener('click', closeNoteModal);
+    noteModal.addEventListener('click', (e) => {
+      if (e.target === noteModal) closeNoteModal();
     });
 
     document.getElementById('noteTextarea').addEventListener('input', (e) => {
@@ -4383,29 +5121,29 @@
         else delete appState.notes[qId];
         saveState();
         document.getElementById('noteSavedBadge').classList.add('show');
-        document.getElementById('noteHeaderLabel').textContent = val.trim()
-          ? 'ملاحظتك الشخصية لهذا السؤال (محفوظة)'
-          : 'إضافة ملاحظة شخصية لهذا السؤال';
+        document.getElementById('noteBadgeDot').classList.toggle('show', !!val.trim());
         renderNavigator();
       }, 280);
     });
 
-    // أزرار التنقل والنتائج
+    // أزرار التنقل والتأكيد
     document.getElementById('btnPrevQ').addEventListener('click', () => {
       if (!session || session.currentIndex <= 0) return;
-      session.currentIndex--;
-      renderCurrentQuestion();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      goToQuestion(session.currentIndex - 1);
     });
 
-    document.getElementById('btnNextQ').addEventListener('click', () => {
+    document.getElementById('btnSkipQ').addEventListener('click', () => {
+      if (!session || session.currentIndex >= session.items.length - 1) return;
+      goToQuestion(session.currentIndex + 1);
+    });
+
+    document.getElementById('btnPrimaryAction').addEventListener('click', () => {
       if (!session) return;
-      if (session.currentIndex < session.items.length - 1) {
-        session.currentIndex++;
-        renderCurrentQuestion();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      } else if (session.mode === 'tutor' && !session.isReviewingExam) {
-        finalizeSessionAndShowResults();
+      const item = session.items[session.currentIndex];
+      if (session.mode === 'tutor' && !session.submitted && !item.evaluated) {
+        confirmCurrentAnswer();
+      } else {
+        goNextQuestionOrFinish();
       }
     });
 
@@ -4445,30 +5183,59 @@
       showView('home');
     });
 
-    // اختصارات لوحة المفاتيح
+    // اختصارات لوحة المفاتيح (تعمل حتى مع لوحة المفاتيح العربية عبر e.code)
     document.addEventListener('keydown', (e) => {
-      if (lightbox.classList.contains('open')) {
-        if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'Escape') {
+        if (lightbox.classList.contains('open')) { closeLightbox(); return; }
+        if (explanationModal.classList.contains('open')) { closeExpModal(); return; }
+        if (noteModal.classList.contains('open')) { closeNoteModal(); return; }
+        if (confirmModal.classList.contains('open')) { closeConfirmModal(); return; }
         return;
       }
+
+      if (lightbox.classList.contains('open') || confirmModal.classList.contains('open')) return;
       if (!viewStudy.classList.contains('active') || !session) return;
       if (document.activeElement && ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
       if (document.getElementById('resultsPanel').classList.contains('visible')) return;
 
-      const key = e.key.toLowerCase();
-      if (key === 'f') {
+      if (e.code === 'KeyE') {
+        if (explanationModal.classList.contains('open')) {
+          e.preventDefault();
+          closeExpModal();
+        } else if (!document.getElementById('btnOpenExpModal').disabled) {
+          e.preventDefault();
+          openExpModal();
+        }
+        return;
+      }
+
+      if (e.code === 'KeyN') {
+        e.preventDefault();
+        if (noteModal.classList.contains('open')) closeNoteModal();
+        else openNoteModal();
+        return;
+      }
+
+      if (explanationModal.classList.contains('open') || noteModal.classList.contains('open')) return;
+
+      if (e.code === 'KeyF') {
         e.preventDefault();
         document.getElementById('btnToggleReview').click();
         return;
       }
-      if (key === 'z') {
+      if (e.code === 'KeyM') {
+        e.preventDefault();
+        toggleNavigator();
+        return;
+      }
+      if (e.code === 'KeyZ') {
         const src = document.getElementById('qImageEl').getAttribute('src');
         if (src) openLightbox(src);
         return;
       }
-      if (e.key === 'ArrowLeft' || e.code === 'Space') {
+      if (e.key === 'ArrowLeft') {
         e.preventDefault();
-        document.getElementById('btnNextQ').click();
+        goNextQuestionOrFinish();
         return;
       }
       if (e.key === 'ArrowRight') {
@@ -4479,11 +5246,13 @@
 
       if (e.key === 'Enter') {
         const item = session.items[session.currentIndex];
-        if (item.q.type === 'matching' && session.mode === 'tutor' && !item.evaluated && isItemAnswered(item)) {
-          e.preventDefault();
-          submitTutorMatching();
-          return;
+        e.preventDefault();
+        if (session.mode === 'tutor' && !session.submitted && !item.evaluated) {
+          if (isItemAnswered(item)) confirmCurrentAnswer();
+        } else {
+          goNextQuestionOrFinish();
         }
+        return;
       }
 
       const num = parseInt(e.key, 10);
