@@ -460,7 +460,8 @@ html:has(.study-locked),body.study-locked { height:100%; overflow:hidden; oversc
 .modal-scroll-body,.modal-note-body { padding:clamp(17px,3vw,30px); overflow:auto; min-height:0 }
 .exp-body,#noteTextarea { font-size:calc(1rem * var(--zoom)); line-height:1.95; overflow-wrap:anywhere }
 .exp-body p+p { margin-top:.8em }
-.exp-images img,.exp-body img { max-width:100%; max-height:46dvh }
+.modal-card.modal-exp:has(.exp-images img,.exp-body img) { width:min(100%,54rem) }
+.exp-images img,.exp-body img { max-width:100%; width:auto; height:auto; max-height:none; border:1px solid var(--rule); border-radius:var(--radius) }
 #noteTextarea { display:block; width:100%; height:clamp(124px,26dvh,330px); padding:10px 12px; border:1px solid var(--rule); border-radius:var(--radius); resize:vertical; background:var(--paper) }
 .lightbox.open { display:flex; flex-direction:column; background:#101211; color:white; z-index:110 }
 .lightbox-bar,.lb-controls { display:flex; align-items:center; gap:8px }
@@ -608,6 +609,229 @@ html:has(.study-locked),body.study-locked { height:100%; overflow:hidden; oversc
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after { animation:none!important; transition:none!important; scroll-behavior:auto!important }
 }
+
+/* 10 — نمط 3: UWorld الكلاسيكي (مطابق لواجهة الفحص الكلاسيكية) */
+.style-switch span { margin-inline-end:auto }
+.style-switch button { min-width:34px; font-weight:600 }
+
+:root[data-style="uwclassic"] {
+  --paper:#f2f4f8; --sheet:#ffffff; --aside:#e7ecf3; --rule:#c9d3e0;
+  --fg:#111111; --soft:#485466; --faint:#687487;
+  --mast:#2f4e93; --on-mast:#ffffff; --action:#2f4e93; --on-action:#ffffff;
+  --mark:#2f4e93; --focus:#4a88c7; --radius:2px; --measure:64rem;
+  --reading:1.13rem; --leading:1.74; --line:clamp(38px,5.6dvh,48px);
+  --opt:.99rem; --body:.96rem; --pad:clamp(1rem,2.6vw,2.6rem); --rail:16rem;
+  --uw-box-border:#4e89c9; --uw-box-bg:#eef2f8; --uw-radio-bg:#ffffff;
+  --uw-radio-border:#b2bcc9; --uw-radio-active:#3d8bd4;
+  --uw-result-bg:#eaedf2; --uw-result-shadow:0 2px 6px rgba(17,24,39,.12);
+  --correct-text:#24a132; --wrong-text:#cf2e2e; --review-text:#c47a08;
+  --wash:rgba(47,78,147,.10); --hover:rgba(47,78,147,.06)
+}
+:root[data-style="uwclassic"][data-theme="dark"] {
+  --paper:#101319; --sheet:#181d26; --aside:#151a23; --rule:#2d3748;
+  --fg:#f0f3f7; --soft:#aeb9cb; --faint:#8391a8;
+  --mast:#21386b; --on-mast:#ffffff; --action:#4b84c4; --on-action:#ffffff;
+  --mark:#7eb1ea; --focus:#69a3e4;
+  --uw-box-border:#4a84c2; --uw-box-bg:#141923; --uw-radio-bg:#101319;
+  --uw-radio-border:#586780; --uw-radio-active:#5ea5ea;
+  --uw-result-bg:#171c26; --uw-result-shadow:0 2px 8px rgba(0,0,0,.35);
+  --correct-text:#49d058; --wrong-text:#ef6464; --review-text:#edb853;
+  --wash:rgba(94,165,234,.14); --hover:rgba(255,255,255,.05)
+}
+
+/* تحديد النص بلون التظليل الأصفر الكلاسيكي */
+[data-style="uwclassic"] ::selection { background:#fff248; color:#000000 }
+[data-style="uwclassic"][data-theme="dark"] ::selection { background:#d4c226; color:#000000 }
+
+/* فهرس المواد والمحاضرات بنمط 3 */
+[data-style="uwclassic"] :is(#viewHome,#viewSubjects) { overflow-x:clip }
+[data-style="uwclassic"] .editorial-top {
+  margin-inline:-100vw; padding:10px 100vw; min-height:56px;
+  border-bottom:1px solid rgba(0,0,0,.18)
+}
+[data-style="uwclassic"] .editorial-title { font-size:1.22rem; font-weight:600 }
+[data-style="uwclassic"] :is(.subject-card,.lecture-card) {
+  padding:12px 16px; grid-template-columns:minmax(0,1fr) minmax(14rem,32%);
+  background:var(--sheet); border-inline:1px solid var(--rule)
+}
+[data-style="uwclassic"] :is(.subject-card,.lecture-card):first-child {
+  border-top:2px solid var(--uw-box-border)
+}
+[data-style="uwclassic"] :is(.subject-card,.lecture-card):nth-child(even):not(:hover,.selected) {
+  background:var(--uw-box-bg)
+}
+[data-style="uwclassic"] :is(.subject-card-title,.lecture-name) { font-size:1rem }
+[data-style="uwclassic"] .config-panel { padding-inline:12px; background:var(--aside) }
+[data-style="uwclassic"] .overview-actions .btn { border:1px solid var(--rule); background:var(--sheet) }
+
+/* الشريط العلوي والسفلي الأزرق الكوبالتي المطابق للصورة */
+[data-style="uwclassic"] .study-topbar {
+  min-height:calc(50px + env(safe-area-inset-top));
+  background:var(--mast); color:var(--on-mast);
+  border-bottom:1px solid rgba(0,0,0,.22)
+}
+[data-style="uwclassic"] .mode-text-tag {
+  color:var(--on-mast); opacity:.92;
+  padding-inline-start:.9rem; border-inline-start:1px solid rgba(255,255,255,.32)
+}
+[data-style="uwclassic"] #btnToggleNav.active { background:rgba(255,255,255,.16); text-decoration:none }
+[data-style="uwclassic"] .study-progress {
+  background:var(--mast); color:var(--on-mast)
+}
+[data-style="uwclassic"] .session-hairline {
+  height:3px; background:rgba(0,0,0,.24)
+}
+[data-style="uwclassic"] .session-hairline-fill { background:#76b7ff }
+[data-style="uwclassic"] .study-meta-inline {
+  min-height:40px; color:rgba(255,255,255,.88); font-size:.81rem
+}
+[data-style="uwclassic"] .study-meta-inline strong { color:#ffffff }
+[data-style="uwclassic"] #scCorrect { color:#7ef08a }
+[data-style="uwclassic"] #scWrong { color:#ff9d9d }
+
+/* مساحة السؤال والصندوق الأزرق الموحّد للخيارات */
+[data-style="uwclassic"] .mcq-main {
+  align-items:start; justify-items:center;
+  padding:clamp(12px,2.2dvh,26px) var(--pad)
+}
+[data-style="uwclassic"] .q-header {
+  min-height:34px; padding:2px 0 8px;
+  border-bottom:1px solid var(--rule); font-size:.79rem
+}
+[data-style="uwclassic"] #qNumberBadge { font-size:.86rem; color:var(--mark) }
+[data-style="uwclassic"] .q-scroll-body {
+  padding-top:16px; gap:18px
+}
+[data-style="uwclassic"] #qStem {
+  font-weight:400; color:var(--fg); line-height:1.76
+}
+
+/* الصندوق الأزرق الكلاسيكي ذو الحد السفلي السميك (3px) بدون خطوط فاصلة بين الخيارات */
+[data-style="uwclassic"] #optionsList:not(:has(.matching-wrap)) {
+  border:1px solid var(--uw-box-border);
+  border-bottom-width:3px;
+  background:var(--uw-box-bg);
+  padding:6px 0
+}
+[data-style="uwclassic"] #optionsList.tf-grid {
+  padding:0
+}
+[data-style="uwclassic"] .option-row {
+  position:relative; gap:10px;
+  padding:6px 14px; padding-inline-start:34px;
+  min-height:var(--line); border:0; background:transparent
+}
+[data-style="uwclassic"] .tf-option-row {
+  padding-inline-start:34px; justify-content:flex-start; min-height:54px
+}
+[data-style="uwclassic"] .option-row:not(.locked):hover {
+  background:color-mix(in srgb,var(--uw-box-border) 10%,transparent)
+}
+[data-style="uwclassic"] .option-row:is(.is-selected,.is-correct,.is-wrong) {
+  background:color-mix(in srgb,var(--uw-box-border) 7%,transparent)
+}
+[data-style="uwclassic"] .option-row.is-dimmed { color:var(--fg); opacity:.86 }
+
+/* دائرة الراديو الكلاسيكية */
+[data-style="uwclassic"] .option-row::before {
+  content:""; width:16px; height:16px; flex:none; border-radius:50%;
+  border:1.5px solid var(--uw-radio-border); background:var(--uw-radio-bg);
+  transition:border-color .12s,background-color .12s,box-shadow .12s
+}
+[data-style="uwclassic"] .option-row:is(.is-selected,.is-correct,.is-wrong)::before {
+  border-color:var(--uw-radio-active);
+  background:var(--uw-radio-active);
+  box-shadow:inset 0 0 0 3px var(--uw-radio-bg)
+}
+[data-style="uwclassic"] .option-row.is-wrong::before {
+  border-color:var(--wrong-text);
+  background:var(--wrong-text)
+}
+
+/* علامة الصح الخضراء والخطأ الحمراء بجانب الراديو مثل الصورة تماماً */
+[data-style="uwclassic"] .option-row.is-correct::after,
+[data-style="uwclassic"] .option-row.is-wrong::after {
+  position:absolute; inset-inline-start:10px; top:50%; transform:translateY(-50%);
+  font-size:1.05rem; font-weight:700; line-height:1
+}
+[data-style="uwclassic"] .option-row.is-correct::after { content:"✓"; color:var(--correct-text) }
+[data-style="uwclassic"] .option-row.is-wrong::after { content:"✕"; color:var(--wrong-text) }
+
+[data-style="uwclassic"] .option-letter {
+  color:var(--fg); font-weight:400; flex:0 0 auto; min-width:1.45em; text-align:start
+}
+[data-style="uwclassic"] .option-letter::after { content:"." }
+[data-style="uwclassic"] .option-row:is(.is-selected,.is-correct,.is-wrong) .option-letter {
+  color:var(--fg); font-weight:600
+}
+[data-style="uwclassic"] .option-row.struck .option-text {
+  text-decoration:line-through; text-decoration-thickness:1.5px;
+  color:var(--fg); opacity:.72
+}
+
+/* شريط النتيجة والإجراءات المرتفع ذو الشريط الجانبي الملون (4px) تحت الصندوق الأزرق */
+[data-style="uwclassic"] .q-action-bar {
+  margin-top:16px; padding:10px 16px;
+  background:var(--uw-result-bg);
+  border:1px solid var(--rule);
+  border-inline-start:4px solid var(--uw-box-border);
+  box-shadow:var(--uw-result-shadow);
+  border-radius:var(--radius)
+}
+[data-style="uwclassic"] .question-card[data-result="correct"] .q-action-bar {
+  border-inline-start-color:var(--correct-text)
+}
+[data-style="uwclassic"] .question-card[data-result="wrong"] .q-action-bar {
+  border-inline-start-color:var(--wrong-text)
+}
+[data-style="uwclassic"] #btnPrimaryAction {
+  min-height:36px; border-radius:2px; font-size:.85rem
+}
+[data-style="uwclassic"] #btnPrimaryAction:disabled {
+  background:var(--sheet); border:1px solid var(--rule); color:var(--faint)
+}
+[data-style="uwclassic"] #btnPrevQ {
+  min-height:36px; border:1px solid var(--rule); background:var(--sheet); color:var(--fg)
+}
+[data-style="uwclassic"] .q-action-tools #btnOpenExpModal.is-ready {
+  background:var(--sheet); border:1px solid var(--rule);
+  padding:0 11px; min-height:32px; border-radius:2px;
+  color:var(--action); text-decoration:none
+}
+[data-style="uwclassic"] .q-action-tools #btnOpenExpModal.is-ready:hover {
+  border-color:var(--uw-box-border); background:var(--uw-box-bg); text-decoration:none
+}
+
+/* خريطة الأسئلة والنوافذ المنبثقة بنمط 3 */
+[data-style="uwclassic"] .navigator-panel {
+  background:var(--aside); border-inline-start:1px solid var(--rule)
+}
+[data-style="uwclassic"] .nav-grid { gap:3px }
+[data-style="uwclassic"] .nav-cell:not(.current) {
+  background:var(--sheet); border-color:var(--rule); border-radius:1px
+}
+[data-style="uwclassic"] .nav-cell:is(.correct,.wrong,.answered-exam):not(.current) {
+  border-bottom:2.5px solid currentColor
+}
+[data-style="uwclassic"] .modal-card {
+  border-radius:2px; border:1px solid var(--rule);
+  border-top:3px solid var(--mast)
+}
+[data-style="uwclassic"] .modal-head-bar {
+  background:var(--aside)
+}
+
+@media (max-width:730px) {
+  [data-style="uwclassic"] .mode-text-tag { padding-inline-start:6px }
+  [data-style="uwclassic"] .option-row { padding-inline-start:30px; padding-inline-end:8px; gap:8px }
+  [data-style="uwclassic"] .option-row.is-correct::after,
+  [data-style="uwclassic"] .option-row.is-wrong::after { inset-inline-start:8px }
+  [data-style="uwclassic"] .q-action-bar { padding:10px 10px 6px; margin-top:10px }
+}
+@media (max-height:510px) {
+  [data-style="uwclassic"] .study-topbar { min-height:calc(40px + env(safe-area-inset-top)) }
+  [data-style="uwclassic"] .q-action-bar { padding-block:6px; margin-top:6px }
+}
 </style>
 </head>
 <body>
@@ -636,8 +860,9 @@ html:has(.study-locked),body.study-locked { height:100%; overflow:hidden; oversc
             <div class="dropdown-menu" id="subjectsDropdown">
               <div class="style-switch" role="group" aria-label="نمط الواجهة">
                 <span>النمط</span>
-                <button type="button" data-ui="signature" lang="en" dir="ltr">Signature</button>
-                <button type="button" data-ui="uworld" lang="en" dir="ltr">UWorld</button>
+                <button type="button" data-ui="signature" title="نمط 1">1</button>
+                <button type="button" data-ui="uworld" title="نمط 2">2</button>
+                <button type="button" data-ui="uwclassic" title="نمط 3">3</button>
               </div>
               <div class="font-controls" role="group" aria-label="حجم خط السؤال والشرح">
                 <span>خط السؤال</span><span class="type-level"></span>
@@ -721,8 +946,9 @@ html:has(.study-locked),body.study-locked { height:100%; overflow:hidden; oversc
             <div class="dropdown-menu" id="homeDropdown">
               <div class="style-switch" role="group" aria-label="نمط الواجهة">
                 <span>النمط</span>
-                <button type="button" data-ui="signature" lang="en" dir="ltr">Signature</button>
-                <button type="button" data-ui="uworld" lang="en" dir="ltr">UWorld</button>
+                <button type="button" data-ui="signature" title="نمط 1">1</button>
+                <button type="button" data-ui="uworld" title="نمط 2">2</button>
+                <button type="button" data-ui="uwclassic" title="نمط 3">3</button>
               </div>
               <div class="font-controls" role="group" aria-label="حجم خط السؤال والشرح">
                 <span>خط السؤال</span><span class="type-level"></span>
@@ -867,8 +1093,9 @@ html:has(.study-locked),body.study-locked { height:100%; overflow:hidden; oversc
             <div class="dropdown-menu" id="studyDropdown">
               <div class="style-switch" role="group" aria-label="نمط الواجهة">
                 <span>النمط</span>
-                <button type="button" data-ui="signature" lang="en" dir="ltr">Signature</button>
-                <button type="button" data-ui="uworld" lang="en" dir="ltr">UWorld</button>
+                <button type="button" data-ui="signature" title="نمط 1">1</button>
+                <button type="button" data-ui="uworld" title="نمط 2">2</button>
+                <button type="button" data-ui="uwclassic" title="نمط 3">3</button>
               </div>
               <div class="font-controls" role="group" aria-label="حجم خط السؤال والشرح">
                 <span>خط السؤال</span><span class="type-level"></span>
@@ -1123,7 +1350,7 @@ html:has(.study-locked),body.study-locked { height:100%; overflow:hidden; oversc
         autoRemoveWrong: true,
         fontSize: 'md',
         navCollapsed: false,
-        uiStyle: 'signature'    // 'signature' | 'uworld'
+        uiStyle: 'signature'    // 'signature' | 'uworld' | 'uwclassic'
       }
     };
 
@@ -1267,7 +1494,7 @@ html:has(.study-locked),body.study-locked { height:100%; overflow:hidden; oversc
               autoRemoveWrong: parsed.settings?.autoRemoveWrong !== undefined ? !!parsed.settings.autoRemoveWrong : true,
               fontSize: FONT_LEVELS.includes(parsed.settings?.fontSize) ? parsed.settings.fontSize : 'md',
               navCollapsed: !!parsed.settings?.navCollapsed,
-              uiStyle: parsed.settings?.uiStyle === 'uworld' ? 'uworld' : 'signature'
+              uiStyle: ['signature', 'uworld', 'uwclassic'].includes(parsed.settings?.uiStyle) ? parsed.settings.uiStyle : 'signature'
             }
           };
         }
@@ -1301,7 +1528,7 @@ html:has(.study-locked),body.study-locked { height:100%; overflow:hidden; oversc
     const fontButtons = document.querySelectorAll('.font-controls [data-font-step]');
 
     function applyUiStyle(value) {
-      const style = value === 'uworld' ? 'uworld' : 'signature';
+      const style = ['signature', 'uworld', 'uwclassic'].includes(value) ? value : 'signature';
       appState.settings.uiStyle = style;
       document.documentElement.setAttribute('data-style', style);
       if (typeof studyCard !== 'undefined' && studyCard) studyCard.style.height = '';
@@ -2326,6 +2553,8 @@ html:has(.study-locked),body.study-locked { height:100%; overflow:hidden; oversc
       status.textContent = !revealDetails ? (done ? 'تم التأكيد' : '') :
         item.isCorrect == null ? 'بلا إجابة' : item.isCorrect ? 'إجابة صحيحة' : 'إجابة خاطئة';
       status.style.color = item.isCorrect == null ? '' : item.isCorrect ? 'var(--correct-text)' : 'var(--wrong-text)';
+      studyCard.dataset.result = !revealDetails ? (done ? 'confirmed' : '') :
+        item.isCorrect === true ? 'correct' : item.isCorrect === false ? 'wrong' : '';
 
       optsContainer.querySelectorAll('.option-row').forEach(row => {
         const text = row.querySelector('.option-text');
