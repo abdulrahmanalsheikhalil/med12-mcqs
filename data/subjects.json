@@ -13,5 +13,11 @@
     "id": "endocrine",
     "title": "الغدية",
     "file": "./data/endocrine.json"
+  },
+  {
+    "id": "infectious",
+    "title": "الخمجية",
+    "subtitle": "بنك دورات الأمراض الخمجية",
+    "file": "./data/infectious.json"
   }
 ]
