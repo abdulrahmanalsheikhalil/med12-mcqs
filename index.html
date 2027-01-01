@@ -2743,6 +2743,342 @@
       overflow-y: auto;
     }
   </style>
+<style id="study-ui-redesign">
+/* توحيد لوحة الألوان على كامل الموقع */
+:root,
+[data-theme="dark"] {
+  --bg-canvas:#121621; --bg-surface:#1b2030; --bg-elevated:#232a3d;
+  --bg-stage:#171c29; --bg-hover:#292f44; --border:#2b3347; --border-strong:#414c66;
+  --text-primary:#f1f2fa; --text-secondary:#b2bbd1; --text-muted:#929db9;
+  --ink:#aebaff; --paper:#141a37; --correct-text:#74d6bf; --wrong-text:#f5a992; --review-text:#f1c57d;
+  --accent-green:var(--correct-text); --accent-red:var(--wrong-text);
+  --accent-blue:var(--ink); --accent-amber:var(--review-text);
+  --btn-primary-bg:var(--ink); --btn-primary-text:var(--paper);
+  --btn-primary-hover:color-mix(in srgb,var(--ink),var(--text-primary) 14%);
+  --wash:color-mix(in srgb,var(--ink) 11%,var(--bg-canvas));
+  --correct-bg:rgba(116,214,191,.08); --correct-border:rgba(116,214,191,.32); --correct-hover:rgba(116,214,191,.14);
+  --wrong-bg:rgba(245,169,146,.08); --wrong-border:rgba(245,169,146,.32); --wrong-hover:rgba(245,169,146,.14);
+  --review-bg:rgba(241,197,125,.09); --review-border:rgba(241,197,125,.32); --review-hover:rgba(241,197,125,.15);
+  --select-bg:color-mix(in srgb,var(--ink) 10%,var(--bg-surface));
+  --select-border:color-mix(in srgb,var(--ink) 50%,var(--border));
+  --select-hover:color-mix(in srgb,var(--ink) 16%,var(--bg-surface));
+  --select-text:var(--ink);
+  --track:#262e42;
+  color-scheme:dark;
+}
+[data-theme="light"] {
+  --bg-canvas:#fcfcfa; --bg-stage:#f2f3f8; --bg-surface:#fff; --bg-elevated:#eff1f7;
+  --bg-hover:#e9ecf5; --border:#dee1eb; --border-strong:#bdc4d8;
+  --text-primary:#1c2439; --text-secondary:#515e78; --text-muted:#64708a;
+  --ink:#484fb3; --paper:#fff; --correct-text:#087160; --wrong-text:#a44833; --review-text:#905e0c;
+  --accent-green:var(--correct-text); --accent-red:var(--wrong-text);
+  --accent-blue:var(--ink); --accent-amber:var(--review-text);
+  --btn-primary-bg:var(--ink); --btn-primary-text:var(--paper);
+  --btn-primary-hover:color-mix(in srgb,var(--ink),var(--text-primary) 14%);
+  --wash:color-mix(in srgb,var(--ink) 11%,var(--bg-canvas));
+  --correct-bg:rgba(8,113,96,.065); --correct-border:rgba(8,113,96,.28); --correct-hover:rgba(8,113,96,.11);
+  --wrong-bg:rgba(164,72,51,.065); --wrong-border:rgba(164,72,51,.28); --wrong-hover:rgba(164,72,51,.11);
+  --review-bg:rgba(144,94,12,.075); --review-border:rgba(144,94,12,.28); --review-hover:rgba(144,94,12,.12);
+  --select-bg:color-mix(in srgb,var(--ink) 8%,var(--bg-surface));
+  --select-border:color-mix(in srgb,var(--ink) 45%,var(--border));
+  --select-hover:color-mix(in srgb,var(--ink) 13%,var(--bg-surface));
+  --select-text:var(--ink);
+  --track:#e3e6f0;
+  color-scheme:light;
+}
+.toggle-chip.active .toggle-indicator,
+.lecture-card.selected .select-box { color:var(--paper); }
+
+/* لوحة القراءة */
+body.study-locked {
+  --bar:clamp(54px,8dvh,72px); --gutter:clamp(18px,3.8vw,68px);
+  --rail:clamp(284px,23vw,350px);
+  min-height:0;
+}
+html:has(body.study-locked) { overflow:hidden }
+#viewStudy { background:var(--bg-canvas); color:var(--text-primary); font-family:'Readex Pro','Noto Sans Arabic',sans-serif }
+.study-locked :focus-visible { outline:2px solid var(--ink); outline-offset:2px }
+.study-locked :is(button,[role=button]) { touch-action:manipulation }
+.study-locked :is(button,[role=button]):active:not(:disabled,#btnPrimaryAction) { transform:translateY(1px) }
+.study-locked :is(#qScrollBody,#navGrid,.modal-scroll-body,#resultsPanel) {
+  overscroll-behavior:contain; overflow-x:hidden; overflow-wrap:anywhere; scroll-padding:8px
+}
+#viewStudy .glyph { width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linejoin:round; stroke-linecap:round; flex:none }
+
+/* شريط الجلسة */
+#viewStudy .study-topbar { height:calc(var(--bar) + env(safe-area-inset-top)); padding:env(safe-area-inset-top) 2.2vw 0; background:var(--bg-canvas); border:0 }
+#viewStudy .study-bar-start { gap:14px }
+#viewStudy .study-bar-end { gap:10px }
+#viewStudy .study-bar-end button:disabled { cursor:default }
+#viewStudy .deck-symbol { color:var(--ink); width:32px; height:32px; stroke-width:1.4 }
+#studySessionTitle { font-size:1rem }
+#studyModeBadge { color:var(--ink); font-size:.8rem; padding-right:14px }
+#studyModeBadge.exam-mode { color:var(--review-text) }
+#viewStudy .topbar-ghost { height:38px; gap:8px; font-size:.84rem; justify-content:center }
+#viewStudy .topbar-ghost.active { color:var(--ink); background:var(--wash); border-color:transparent }
+#btnBackHome { padding-inline-start:0 }
+#btnTimerToggle { direction:ltr; min-width:84px }
+#btnTimerToggle[aria-pressed=true] { color:var(--review-text) }
+#viewStudy .font-controls { border:0; height:36px; direction:ltr }
+#viewStudy .font-btn { width:35px; font-size:.82rem }
+#viewStudy .session-hairline { background:var(--border) }
+#sessionHairlineFill { background:var(--ink); opacity:1 }
+#studyDropdown { box-shadow:none; max-height:calc(100dvh - 85px); overflow:auto }
+#viewStudy:has(.results-panel.visible) :is(#btnToggleNav,.font-controls) { display:none }
+
+#studyDropdown .study-mobile-size { display:none; align-items:center; gap:12px; padding:6px 10px; font-size:.85rem }
+#studyDropdown .font-btn { height:38px; width:44px }
+
+/* صفحة السؤال */
+#mcqWorkspace { height:auto; grid-template-rows:minmax(0,1fr) }
+#viewStudy .mcq-main { padding:clamp(12px,3.4dvh,42px) var(--gutter) max(14px,env(safe-area-inset-bottom)); justify-content:center }
+#viewStudy .question-card { max-width:840px; background:none; border:0; border-radius:0; margin-bottom:clamp(0px,5dvh - 32px,34px) }
+#qScrollBody { padding:4px 5px clamp(16px,3dvh,32px); min-width:0 }
+#viewStudy .q-header { border:0; padding:0; flex-wrap:nowrap; margin-bottom:clamp(12px,2.1dvh,24px) }
+#viewStudy .q-meta-line { min-width:0; color:var(--text-secondary); font-size:.84rem; gap:9px; line-height:1.65 }
+#qNumberBadge { display:inline-flex; gap:10px; align-items:center; color:var(--ink); font-size:.94rem; white-space:nowrap }
+#qNumberBadge::before { content:""; width:4px; height:18px; background:currentColor; border-radius:2px }
+#viewStudy .q-meta-sep { opacity:1; color:var(--text-muted) }
+#viewStudy .q-meta-src { max-width:100%; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; opacity:1; font-style:normal }
+#viewStudy .q-meta-type { color:inherit; font-weight:400 }
+#viewStudy .marks { display:flex; align-items:center; gap:5px; flex:none }
+#qStem { font-size:calc(var(--q-size) + clamp(2px,.45vw,7px)); font-weight:550; line-height:1.78; text-wrap:pretty }
+#qScrollBody :is(img,video,table), #explanationBody table { max-width:100%!important; height:auto; table-layout:fixed }
+#qScrollBody :is(ul,ol), #explanationBody :is(ul,ol) { padding-inline-start:1.4em }
+#qScrollBody img { max-height:30dvh; object-fit:contain }
+#qStem img { cursor:zoom-in }
+#qImageWrap { border:0; margin-top:16px; padding:8px; align-items:center }
+#optionsList { gap:clamp(7px,1.2dvh,14px); margin-top:clamp(18px,3.5dvh,38px) }
+#optionsList .option-row {
+  --tone:var(--ink); min-height:clamp(52px,7.55dvh,72px);
+  padding:7px 16px 7px 10px; gap:16px; background:var(--bg-surface);
+  border:1px solid var(--border); border-radius:13px; opacity:1;
+  transition:background .16s,border-color .16s
+}
+#optionsList .option-text { color:inherit; min-width:0; font-size:calc(var(--opt-size) + .09rem); line-height:1.65 }
+#optionsList .option-letter {
+  height:33px; width:33px; font-size:.91rem; border-radius:50%; border:0;
+  background:var(--bg-elevated); color:var(--text-secondary); transition:background .16s,color .16s
+}
+#optionsList .strike-btn { width:36px; min-height:36px; opacity:.68; color:var(--text-muted); border:none }
+#optionsList .strike-btn svg { width:18px; height:18px }
+#optionsList .struck .strike-btn { color:var(--ink); opacity:1; background:var(--wash) }
+#optionsList .struck .option-text { opacity:.78 }
+#optionsList .locked .strike-btn, #optionsList .option-tag:empty { display:none }
+#optionsList .option-row.is-dimmed { color:var(--text-secondary); background:transparent }
+#optionsList .option-row.is-correct { --tone:var(--correct-text) }
+#optionsList .option-row.is-wrong { --tone:var(--wrong-text) }
+#optionsList .option-row:is(.is-selected,.is-correct,.is-wrong) {
+  border-color:color-mix(in srgb,var(--tone) 62%,var(--bg-canvas));
+  background:color-mix(in srgb,var(--tone) 8%,var(--bg-surface))
+}
+#optionsList .is-selected .option-letter, #optionsList .match-chip.selected {
+  background:var(--ink); color:var(--paper); border-color:var(--ink)
+}
+#optionsList :is(.is-correct,.is-wrong) .option-letter { color:var(--tone); background:var(--bg-canvas); opacity:1 }
+#optionsList .locked .option-text { text-decoration:none; opacity:1; color:inherit }
+#optionsList .option-tag { font-size:.78rem; padding-inline:6px; display:flex; gap:5px; align-items:center }
+#optionsList .tf-option-row { min-height:80px; justify-content:center; flex-wrap:wrap; padding:10px; gap:6px }
+#optionsList .tf-option-row.is-selected { color:var(--ink); border-color:var(--ink) }
+#optionsList .matching-bank { padding:15px; border:0 }
+#optionsList :is(.matching-bank-item,.matching-num) { background:transparent; border:0; padding:3px }
+#optionsList .matching-letter-tag { background:var(--wash); color:var(--ink); border:0 }
+#optionsList .matching-row { border-width:0 0 1px; border-radius:0; padding:10px; gap:8px }
+#optionsList .match-chip { height:36px; min-width:39px }
+@media (hover:hover) {
+  #optionsList .option-row:not(.locked,.is-selected):hover { border-color:var(--border-strong); background:var(--bg-stage) }
+  #optionsList .strike-btn:hover { background:var(--bg-elevated); color:var(--ink); opacity:1 }
+}
+@media (min-width:760px) {
+  #qScrollBody:has(#qImageEl[src]) { display:grid; grid-template-columns:minmax(0,1.65fr) minmax(0,1fr); column-gap:18px; align-content:start }
+  #qScrollBody :is(.q-header,#qStem) { grid-column:1/-1 }
+  #qScrollBody:has(#qImageEl[src]) #optionsList { grid-area:3/1 }
+  #qImageWrap { grid-area:3/2; margin-top:clamp(18px,3.5dvh,38px) }
+  #qScrollBody #qImageEl { max-height:44dvh }
+  #optionsList .matching-wrap { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,3fr); align-items:start }
+  #optionsList .matching-bank-list { grid-template-columns:minmax(0,1fr) }
+  #optionsList .matching-bank { position:sticky; top:0; max-height:39dvh; overflow:auto }
+  #qScrollBody:has(#qImageEl[src]) .matching-wrap { display:flex; align-items:stretch }
+  #qScrollBody:has(#qImageEl[src]) .matching-bank { position:static }
+}
+
+/* ثابت عند تغيّر حالة الإجابة */
+#viewStudy .q-action-bar { background:none; margin:0 5px; padding:clamp(14px,2.65dvh,26px) 0 4px; flex-wrap:nowrap }
+#viewStudy :is(.q-action-primary,.q-action-tools) { flex-wrap:nowrap; gap:8px }
+#viewStudy .quiet-tool-btn, #viewStudy .q-action-primary .btn { height:40px; padding:0 10px; gap:7px; font-size:.85rem; border:0; background:transparent }
+#viewStudy .q-action-primary .btn { color:var(--text-secondary) }
+#viewStudy .marks .quiet-tool-btn { flex:none }
+#viewStudy :is(.quiet-tool-btn,.q-action-primary .btn):not(:disabled):hover { background:var(--bg-elevated) }
+#viewStudy .quiet-tool-btn:disabled { opacity:.7 }
+#viewStudy .quiet-tool-btn.is-ready, #btnOpenNoteModal:has(.show) { color:var(--ink) }
+#viewStudy .quiet-tool-btn:is(.is-active-review,.is-active-wrong) svg { fill:currentColor; fill-opacity:.2 }
+#expBadgeDot { display:none }
+#btnPrimaryAction { height:50px; width:214px; max-width:100%; border:0; border-radius:11px; padding:0 14px; justify-content:space-between; font-size:.94rem; gap:6px; white-space:normal; line-height:1.45; transition:background .18s,transform .12s }
+#btnPrimaryAction:disabled { background:var(--bg-elevated); color:var(--text-muted); opacity:1 }
+#btnPrimaryAction svg { transition:transform .16s }
+#btnPrimaryAction:enabled:hover svg { transform:translateX(-3px) }
+#btnPrimaryAction:disabled svg { opacity:.65 }
+#viewStudy .marks :is(#btnFinishSession,#btnBackToResults) { width:auto; border-inline-start:1px solid var(--border); border-radius:0; padding-inline-start:14px }
+#viewStudy .q-action-tools { flex-direction:row-reverse }
+#viewStudy #answerStatus { white-space:nowrap }
+#btnPrimaryAction:active:enabled { transform:none }
+#viewStudy .q-action-primary .btn:disabled { opacity:.55 }
+#viewStudy .result-hint { color:var(--text-secondary); font-size:.8rem; padding-inline:6px }
+#viewStudy .result-hint:empty { display:none }
+
+/* خريطة الجلسة */
+#navigatorPanel { padding:clamp(18px,2vw,32px); background:var(--bg-stage); gap:16px; min-height:0; box-shadow:none }
+#navigatorPanel .nav-title { font-size:1rem; font-weight:600 }
+#navigatorPanel .nav-head { margin-top:10px }
+#navigatorPanel .study-meta-inline { padding:0; display:grid; grid-template-columns:1fr auto; gap:12px; font-size:.84rem }
+#navigatorPanel .study-meta-inline > div:first-child { grid-column:1/-1; display:flex; align-items:baseline; justify-content:space-between; gap:10px }
+#navigatorPanel .study-meta-inline > span { display:flex; align-items:center; gap:6px }
+#navigatorPanel .study-meta-inline > span:last-child { justify-self:end }
+#scProgress { color:var(--text-primary); font-size:1.35rem; line-height:1.3; direction:ltr; text-align:left }
+#scCorrect { color:var(--correct-text) }
+#scWrong { color:var(--wrong-text) }
+#navigatorPanel .pace { grid-column:1/-1; background:var(--border); height:5px; border-radius:4px; overflow:hidden }
+#paceFill { height:100%; background:var(--ink); transition:width .25s ease }
+#navFilterRow { gap:4px; padding:0 }
+#navFilterRow button { border-radius:0; font-size:.78rem; height:36px; border-bottom:2px solid transparent; white-space:nowrap }
+#navFilterRow button.active { background:none; color:var(--ink); border-color:currentColor }
+#navFilterRow button:hover { color:var(--ink) }
+#navGrid { min-height:0; gap:8px; padding:4px; margin:-4px }
+#navGrid:empty::before { content:"لا توجد أسئلة ضمن هذا الفلتر"; grid-column:1/-1; color:var(--text-secondary); font-size:.83rem; padding:18px 0 }
+#navGrid .nav-cell { height:clamp(36px,4.7dvh,44px); border:1px solid transparent; border-radius:9px; background:var(--bg-canvas); font-size:.86rem }
+#navGrid .draft:not(.current) { border:1px dashed var(--border-strong) }
+#navGrid .nav-cell:hover { border-color:var(--ink) }
+#navGrid .answered-exam { color:var(--ink); background:var(--wash); border-bottom:2px solid currentColor }
+#navGrid .correct { color:var(--correct-text); background:var(--correct-bg); border-bottom:2px solid currentColor }
+#navGrid .wrong { color:var(--wrong-text); background:var(--wrong-bg); border-bottom:2px solid currentColor }
+#navGrid .current { color:var(--paper); background:var(--ink); border-color:var(--ink) }
+#navGrid .current :is(.note-dot,.flag-dot) { background:var(--paper) }
+#navGrid .flag-dot { width:6px; height:8px; border-radius:0; top:0; left:5px; clip-path:polygon(0 0,100% 0,100% 100%,50% 70%,0 100%) }
+#navGrid .note-dot { width:5px; height:5px }
+#navigatorPanel details { padding-top:14px; border-top:1px solid var(--border); color:var(--text-secondary); font-size:.81rem }
+#navigatorPanel summary { cursor:pointer; display:flex; align-items:center; gap:9px }
+#navigatorPanel summary::after { content:"+"; margin-inline-start:auto; font-size:1rem }
+#navigatorPanel details[open] summary::after { content:"−" }
+#navigatorPanel details div { display:grid; grid-template-columns:1fr auto; gap:6px; margin-top:10px }
+#navigatorPanel kbd { text-align:left; direction:ltr; font:500 .8rem 'Readex Pro',sans-serif; color:var(--ink) }
+@media (min-width:1040px) {
+  #mcqWorkspace { grid-template-columns:minmax(0,1fr) var(--rail); transition:grid-template-columns .22s ease }
+  #mcqWorkspace.nav-collapsed { grid-template-columns:minmax(0,1fr) 0 }
+  #mcqWorkspace #navigatorPanel { display:flex; width:var(--rail); transition:visibility .22s,opacity .16s }
+  #mcqWorkspace.nav-collapsed #navigatorPanel { visibility:hidden; opacity:0 }
+}
+@media (max-width:1039.98px) {
+  #navigatorPanel { position:fixed; inset:auto 0 0; max-width:540px; margin:auto; z-index:140; visibility:hidden; transform:translateY(100%); transition:transform .2s,visibility .2s; max-height:85dvh; padding-bottom:max(20px,env(safe-area-inset-bottom)) }
+  #navigatorPanel.open { visibility:visible; transform:none }
+  #navigatorPanel details { display:none }
+  #navGrid { flex:1 1 auto }
+}
+
+/* الشرح والملاحظات */
+.study-locked :is(#explanationModal,#noteModal) { background:rgb(9 13 27 / .32); backdrop-filter:none; justify-content:flex-end; padding:clamp(14px,3.4vw,60px) }
+.study-locked .modal-card:is(.modal-note,.modal-exp) {
+  background:var(--bg-canvas); max-width:560px; border-radius:20px; border-color:var(--border);
+  max-height:86dvh; display:flex; flex-direction:column; animation:study-sheet .2s ease-out
+}
+.study-locked .modal-head-bar { padding:18px 22px; background:var(--bg-stage) }
+.study-locked .modal-head-title { font-size:1.06rem; font-weight:600 }
+.study-locked .modal-head-sub { font-size:.81rem; color:var(--text-secondary) }
+.study-locked .modal-close-x { font-size:1.5rem; width:38px; height:38px }
+.study-locked :is(.modal-scroll-body,.modal-note-body) { padding:22px; overflow:auto }
+#noteTextarea { background:var(--bg-stage); font-size:1rem; line-height:1.9; min-height:min(23dvh,210px); padding:14px; border:0 }
+#explanationBody,#explanationBody p { font-size:calc(var(--exp-size) + .12rem); color:var(--text-primary); line-height:1.95 }
+#explanationBody p { margin-bottom:.7em }
+.study-locked .toast { bottom:auto; top:calc(var(--bar) + 9px); max-width:92vw; white-space:normal; box-shadow:none; text-align:center }
+#resultsPanel.visible { max-height:calc(100% - var(--bar) - 38px); margin:auto; padding:clamp(14px,3vw,32px); background:var(--bg-stage) }
+#resultsPanel .res-stat-box { background:var(--bg-canvas); border:0 }
+#resultsPanel .results-actions button { min-width:min(100%,194px); white-space:normal; height:auto; min-height:44px; padding:9px }
+@keyframes study-sheet { from { opacity:0; transform:translate(-16px,6px) } }
+@keyframes study-choose { from { transform:scale(.86) } }
+#optionsList .is-selected .option-letter { animation:study-choose .15s ease-out }
+
+/* المساحات الصغيرة */
+@media (min-width:681px) and (max-width:900px), (min-width:1040px) and (max-width:1220px) {
+  #viewStudy #answerStatus { font-size:.72rem; padding:0 }
+  #viewStudy #btnPrimaryAction { width:184px; font-size:.84rem }
+}
+@media (max-width:600px) {
+  #studyDropdown .study-mobile-size { display:flex }
+}
+@media (max-width:380px) {
+  #viewStudy #answerStatus { font-size:.7rem; padding:0 }
+  #viewStudy #btnPrimaryAction svg { display:none }
+  #viewStudy #btnPrimaryAction { justify-content:center }
+  #viewStudy .q-header { flex-wrap:wrap; gap:2px }
+  #viewStudy .marks { margin-inline-start:auto }
+}
+@media (max-width:1199px) {
+  #viewStudy .q-action-primary, #viewStudy .q-action-tools { gap:3px }
+  #viewStudy .quiet-tool-btn, #viewStudy .q-action-primary .btn { padding:0 7px; font-size:.81rem }
+}
+@media (max-width:800px) {
+  #viewStudy .study-bar-start,#viewStudy .study-bar-end { gap:5px }
+  #viewStudy .study-topbar { padding-inline:12px }
+  #viewStudy .study-bar-start .hide-xs,#btnToggleNav span,#viewStudy .deck-symbol { display:none }
+  #viewStudy #studyModeBadge { display:inline!important; border:none; padding:0; font-size:.72rem }
+  #studySessionTitle { font-size:.86rem }
+  #viewStudy .topbar-ghost { padding:0 6px; min-width:33px }
+  #viewStudy .mcq-main { padding-inline:15px }
+  #viewStudy .marks .quiet-tool-btn { width:39px; justify-content:center }
+  #viewStudy .marks .quiet-tool-btn span { display:none }
+  #viewStudy .q-meta-line { font-size:.76rem; gap:5px }
+  #qNumberBadge { font-size:.86rem }
+}
+@media (max-width:680px) {
+  #viewStudy .mcq-main { padding:10px 11px max(10px,env(safe-area-inset-bottom)); justify-content:start }
+  #viewStudy .question-card { flex:1; margin:0 }
+  #viewStudy .q-header { gap:4px }
+  #viewStudy .q-action-primary .btn svg { display:none }
+  #viewStudy .q-action-bar { display:flex; flex-direction:column-reverse; align-items:stretch; gap:5px; padding:6px 0 0 }
+  #viewStudy .q-action-tools { justify-content:space-evenly }
+  #viewStudy .q-action-primary { display:grid; grid-template-columns:minmax(0,1fr) 64px 56px; gap:4px }
+  #viewStudy .q-action-primary .btn,#btnSkipQ { font-size:.8rem; padding:0 4px; justify-content:center }
+  #viewStudy #btnPrimaryAction { width:100%; height:46px; font-size:.85rem; padding:0 12px; white-space:normal; line-height:1.45 }
+  #optionsList .option-row { gap:10px; padding:7px 10px 7px 5px }
+  #optionsList .option-letter { width:29px; height:29px; font-size:.8rem }
+  #optionsList .option-tag { font-size:.7rem }
+  #optionsList .option-text { font-size:var(--opt-size) }
+  .study-locked :is(#explanationModal,#noteModal) { align-items:end; padding:0 }
+  .study-locked .modal-card:is(.modal-exp,.modal-note) { max-width:100%; padding-bottom:env(safe-area-inset-bottom); border-radius:20px 20px 0 0 }
+}
+@media (max-width:480px) {
+  #viewStudy .study-topbar { gap:3px; padding-inline:7px }
+  #viewStudy .study-bar-end { gap:1px }
+  #viewStudy .topbar-ghost { font-size:.74rem; gap:3px }
+  #viewStudy .study-bar-start { gap:2px }
+  #viewStudy #studyModeBadge { margin-inline-start:4px }
+  #qScrollBody .q-meta-src { max-width:42vw }
+  #optionsList .matching-choices { padding-inline-start:0 }
+  #optionsList .match-chip { min-width:42px; height:40px }
+}
+@media (max-height:740px) {
+  #viewStudy .mcq-main { padding-block:10px max(9px,env(safe-area-inset-bottom)) }
+  #viewStudy .question-card { margin:0 }
+  #viewStudy .q-header { margin-bottom:8px }
+  #optionsList { margin-top:14px; gap:6px }
+  #optionsList .option-row { min-height:46px; padding-block:4px }
+  #qScrollBody { padding-bottom:12px }
+  #viewStudy .q-action-bar { padding-top:8px }
+  #navigatorPanel { gap:10px }
+}
+@media (max-height:560px) {
+  .study-locked { --bar:42px }
+  #navigatorPanel .study-meta-inline,#navigatorPanel details { display:none }
+  #navigatorPanel .nav-head { margin:0 }
+  #navigatorPanel { padding-block:10px }
+  #viewStudy .q-action-tools .quiet-tool-btn { height:34px }
+  #viewStudy .marks .quiet-tool-btn { height:32px }
+  #viewStudy .q-action-bar { gap:0; padding-block:2px }
+  #viewStudy #btnPrimaryAction { height:40px }
+}
+@media (prefers-reduced-motion:reduce) {
+  body.study-locked * { animation:none!important; transition:none!important; scroll-behavior:auto!important }
+}
+</style>
 </head>
 <body>
 
@@ -2975,19 +3311,14 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
             <span class="hide-xs">المحاضرات</span>
           </button>
+          <svg class="glyph deck-symbol" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5Q7 3 12 6Q17 3 22 5V19Q17 17 12 20Q7 17 2 19ZM12 6V20M5 10H9M7 8V12M15 10H19M15 13H18"/></svg>
           <span class="study-deck-name" id="studySessionTitle">الجلسة</span>
           <span class="mode-text-tag hide-xs" id="studyModeBadge">تدريب</span>
         </div>
 
         <div class="study-bar-end">
-          <div class="study-meta-inline">
-            <strong id="scProgress">1 / 1</strong>
-            <span id="scCorrectWrap" style="color:var(--correct-text);">صح <span id="scCorrect">0</span></span>
-            <span id="scWrongWrap" style="color:var(--wrong-text);">خطأ <span id="scWrong">0</span></span>
-          </div>
-
-          <button class="topbar-ghost" id="btnTimerToggle" title="إيقاف/استئناف المؤقت">
-            <span id="timerText">00:00</span>
+          <button class="topbar-ghost" id="btnTimerToggle" title="إيقاف/استئناف المؤقت" aria-pressed="false">
+            <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 13a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 9v4l3 2M9 1h6"/></svg><span id="timerText">00:00</span>
           </button>
 
           <div class="font-controls hide-xs" title="حجم الخط">
@@ -2996,6 +3327,7 @@
             <button class="font-btn" id="btnFontInc">A+</button>
           </div>
 
+          <button class="topbar-ghost" id="studyTheme" title="تبديل المظهر"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg></button>
           <button class="topbar-ghost" id="btnToggleNav" title="إظهار / إخفاء خريطة الأسئلة (M)">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
             <span class="hide-xs">الخريطة</span>
@@ -3006,6 +3338,11 @@
               <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="19" r="1.7"/></svg>
             </button>
             <div class="dropdown-menu" id="studyDropdown">
+              <div class="study-mobile-size">
+                حجم الخط
+                <button class="font-btn" type="button" data-step="-1" dir="ltr">A−</button>
+                <button class="font-btn" type="button" data-step="1" dir="ltr">A+</button>
+              </div>
               <button class="dropdown-item" id="menuToggleHideSourceStudy">
                 <span class="dropdown-item-main">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
@@ -3043,6 +3380,12 @@
                   <span class="q-meta-sep" id="qSrcSep" style="display:none;">·</span>
                   <span class="q-meta-src" id="qSourceBadge" style="display:none;"></span>
                 </div>
+                <div class="marks">
+                  <button class="quiet-tool-btn" id="btnToggleReview" title="للمراجعة (F)"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1Z"/></svg><span id="txtToggleReview">للمراجعة</span></button>
+                  <button class="quiet-tool-btn" id="btnToggleWrongManual" title="قائمة الأخطاء"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 21V4q4-2 8 0t7 0v10q-3 2-7 0t-8 0"/></svg><span id="txtToggleWrongManual">أخطاء</span></button>
+                  <button class="quiet-tool-btn" id="btnFinishSession">إنهاء</button>
+                  <button class="quiet-tool-btn" id="btnBackToResults">النتيجة</button>
+                </div>
               </div>
 
               <div class="q-stem" id="qStem" dir="auto"></div>
@@ -3059,29 +3402,24 @@
             <div class="q-action-bar">
               <div class="q-action-primary">
                 <button class="btn-primary" id="btnPrimaryAction" type="button">
-                  <span id="txtPrimaryAction">تأكيد الإجابة</span>
+                  <span id="txtPrimaryAction">تأكيد الإجابة</span><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
                 </button>
-                <button class="btn" id="btnPrevQ" type="button">السابق</button>
-                <button class="quiet-tool-btn" id="btnSkipQ" type="button" style="display:none;">تخطي</button>
-                <button class="btn" id="btnFinishSession" type="button" style="display:none;">إنهاء الامتحان</button>
-                <button class="btn" id="btnBackToResults" type="button" style="display:none;">ملخص النتيجة</button>
+                <button class="btn" id="btnPrevQ" type="button"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>السابق</button>
+                <button class="quiet-tool-btn" id="btnSkipQ" type="button">تخطّي</button>
               </div>
 
               <div class="q-action-tools">
                 <button class="quiet-tool-btn" id="btnOpenExpModal" type="button" title="عرض الشرح (E)" disabled>
+                  <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6C9 4 5 4 2 5v14q5-1.5 10 1 5-2.5 10-1V5c-3-1-7-1-10 1v14"/></svg>
                   <span class="quiet-dot" id="expBadgeDot"></span>
                   <span id="txtOpenExpModal">الشرح</span>
                 </button>
                 <button class="quiet-tool-btn" id="btnOpenNoteModal" type="button" title="ملاحظة شخصية (N)">
+                  <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-7M9 15l1-4 9-9 3 3-9 9ZM17 4l3 3"/></svg>
                   <span class="quiet-dot" id="noteBadgeDot"></span>
                   <span>ملاحظة</span>
                 </button>
-                <button class="quiet-tool-btn" id="btnToggleReview" type="button" title="إضافة للمراجعة (F)">
-                  <span id="txtToggleReview">للمراجعة</span>
-                </button>
-                <button class="quiet-tool-btn" id="btnToggleWrongManual" type="button" title="إضافة أو إزالة من الأخطاء">
-                  <span id="txtToggleWrongManual">أخطاء</span>
-                </button>
+                <span class="result-hint" role="status" id="answerStatus"></span>
               </div>
             </div>
           </div>
@@ -3089,8 +3427,14 @@
 
         <!-- خريطة الأسئلة -->
         <aside class="navigator-panel" id="navigatorPanel">
+          <div class="study-meta-inline">
+            <div><span>تقدّم الجلسة</span><strong id="scProgress"></strong></div>
+            <div class="pace"><div id="paceFill"></div></div>
+            <span id="scCorrectWrap">صحيحة <b id="scCorrect">0</b></span>
+            <span id="scWrongWrap">خاطئة <b id="scWrong">0</b></span>
+          </div>
           <div class="nav-head">
-            <span class="nav-title">الأسئلة</span>
+            <span class="nav-title">خريطة الأسئلة</span>
             <button class="btn btn-sm nav-close-btn" id="btnCloseNavMobile">إغلاق</button>
           </div>
 
@@ -3102,6 +3446,10 @@
           </div>
 
           <div class="nav-grid" id="navGrid"></div>
+          <details>
+            <summary><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v14H3ZM6 9h.2m3.8 0h.2m3.8 0h.2m3.8 0h.2M6 12h.2m3.8 0h.2m3.8 0h.2m3.8 0h.2M9 15h6"/></svg>اختصارات لوحة المفاتيح</summary>
+            <div>اختيار إجابة<kbd>1 – 8</kbd>تأكيد أو متابعة<kbd>Enter</kbd>التنقّل<kbd>← →</kbd>الشرح والملاحظة<kbd>E / N</kbd>المراجعة والخريطة<kbd>F / M</kbd>تكبير الصورة<kbd>Z</kbd>إغلاق<kbd>Esc</kbd></div>
+          </details>
         </aside>
       </div>
 
@@ -3428,6 +3776,7 @@
       const idx = FONT_LEVELS.indexOf(appState.settings.fontSize);
       const next = Math.min(FONT_LEVELS.length - 1, Math.max(0, idx + delta));
       if (next !== idx) {
+        if (typeof studyCard !== 'undefined' && studyCard) studyCard.style.height = '';
         applyFontSize(FONT_LEVELS[next]);
         showToast('تم تعديل حجم الخط');
       }
@@ -4016,17 +4365,40 @@
       applyNavCollapsedUI();
       startSessionTimer();
       showView('study');
-      renderCurrentQuestion();
-      renderNavigator();
-      updateStudyTopCounters();
+      document.getElementById('btnTimerToggle').disabled = false;
+      document.getElementById('btnTimerToggle').setAttribute('aria-pressed','false');
+      goToQuestion(0);
     }
 
     function applyNavCollapsedUI() {
       const ws = document.getElementById('mcqWorkspace');
       const btn = document.getElementById('btnToggleNav');
       const collapsed = !!appState.settings.navCollapsed;
-      if (ws) ws.classList.toggle('nav-collapsed', collapsed);
-      if (btn) btn.classList.toggle('active', !collapsed);
+      ws.classList.toggle('nav-collapsed', collapsed);
+      const visible = wideStudy.matches ? !collapsed : studyMap.classList.contains('open');
+      btn.classList.toggle('active', visible);
+      btn.setAttribute('aria-expanded', String(visible));
+      btn.setAttribute('aria-controls', 'navigatorPanel');
+      if (visible) requestAnimationFrame(followStudyMap);
+    }
+
+    const wideStudy = matchMedia('(min-width:1040px)');
+    const studyMap = document.getElementById('navigatorPanel');
+    const studyBody = document.getElementById('qScrollBody');
+    const studyCard = studyBody.parentElement;
+    wideStudy.addEventListener('change', closeMobileNavigator);
+
+    function followStudyMap() {
+      const grid = document.getElementById('navGrid');
+      const cell = grid.querySelector('.current');
+      if (!cell || !grid.clientHeight) return;
+      const y = cell.getBoundingClientRect().top - grid.getBoundingClientRect().top;
+      if (y < 0 || y + cell.offsetHeight > grid.clientHeight)
+        grid.scrollTop += y + (cell.offsetHeight - grid.clientHeight) / 2;
+    }
+
+    function studyDone(item) {
+      return session.submitted ? item.isCorrect != null : !!(item.evaluated || item.confirmed);
     }
 
     function startSessionTimer() {
@@ -4063,16 +4435,14 @@
     function updateStudyTopCounters() {
       if (!session) return;
       const total = session.items.length;
-      document.getElementById('scProgress').textContent = `${session.currentIndex + 1} / ${total}`;
-
       let answered = 0, correct = 0, wrong = 0;
       for (const it of session.items) {
-        if (session.mode === 'tutor' ? it.evaluated : isItemAnswered(it)) answered++;
-        if (it.evaluated) {
-          if (it.isCorrect) correct++;
-          else wrong++;
-        }
+        if (studyDone(it)) answered++;
+        if (it.isCorrect === true) correct++;
+        if (it.isCorrect === false) wrong++;
       }
+      document.getElementById('scProgress').textContent = `${answered} / ${total}`;
+      studyMap.querySelector('[data-nflt="wrong"]').hidden = session.mode === 'exam' && !session.submitted;
 
       const showLiveScore = (session.mode === 'tutor' || session.submitted);
       document.getElementById('scCorrectWrap').style.display = showLiveScore ? 'inline-flex' : 'none';
@@ -4082,6 +4452,7 @@
 
       const pct = Math.round((answered / Math.max(1, total)) * 100);
       document.getElementById('sessionHairlineFill').style.width = `${pct}%`;
+      document.getElementById('paceFill').style.width = pct + '%';
     }
 
     function renderCurrentQuestion() {
@@ -4092,6 +4463,9 @@
       const hideSourceNow = appState.settings.hideSource && !revealDetails;
 
       document.getElementById('qNumberBadge').textContent = `سؤال ${session.currentIndex + 1} من ${session.items.length}`;
+      const oldScroll = studyBody.scrollTop;
+      const oldBank = studyBody.querySelector('.matching-bank')?.scrollTop || 0;
+      const focusIndex = [...studyBody.querySelectorAll('.match-chip,.strike-btn,.option-text')].indexOf(document.activeElement);
 
       // سطر البيانات النصي الهادئ أعلى السؤال
       const typeBadge = document.getElementById('qTypeBadge');
@@ -4220,9 +4594,11 @@
             chip.className = chipCls;
             chip.textContent = letter;
             chip.title = q.pairsRight[rightOrigIdx];
+            chip.setAttribute('aria-pressed', String(chosenRight === rightOrigIdx));
 
             chip.addEventListener('click', () => {
               if (revealDetails) return;
+              item.confirmed = false;
               item.selectedMap[leftIdx] = (item.selectedMap[leftIdx] === rightOrigIdx) ? null : rightOrigIdx;
               renderCurrentQuestion();
             });
@@ -4346,20 +4722,16 @@
       const btnFinish = document.getElementById('btnFinishSession');
       const btnBackRes = document.getElementById('btnBackToResults');
 
-      if (session.isReviewingExam) {
-        btnPrimary.disabled = isLast;
-        txtPrimary.textContent = 'السؤال التالي';
-        btnSkip.style.display = 'none';
-        btnFinish.style.display = 'none';
-        btnBackRes.style.display = 'inline-flex';
-      } else if (session.mode === 'exam') {
-        btnPrimary.disabled = isLast;
-        txtPrimary.textContent = 'السؤال التالي';
-        btnSkip.style.display = 'none';
-        btnFinish.style.display = 'inline-flex';
-        btnFinish.textContent = 'إنهاء الامتحان';
-        btnBackRes.style.display = 'none';
-      } else if (!item.evaluated) {
+      const exam = session.mode === 'exam';
+      const done = studyDone(item);
+      btnBackRes.style.display = session.submitted && !isLast ? 'inline-flex' : 'none';
+      btnFinish.style.display = !session.submitted && (!isLast || !done) ? 'inline-flex' : 'none';
+      btnFinish.textContent = exam ? 'تسليم' : 'إنهاء';
+      btnSkip.style.display = !isLast && !done && !session.submitted ? 'inline-flex' : 'none';
+      if (session.submitted || done) {
+        btnPrimary.disabled = false;
+        txtPrimary.textContent = !isLast ? 'السؤال التالي' : session.submitted ? 'عرض النتيجة' : exam ? 'تسليم الامتحان' : 'عرض النتيجة';
+      } else {
         const readyToConfirm = isItemAnswered(item);
         btnPrimary.disabled = !readyToConfirm;
         if (q.type === 'matching' && !readyToConfirm) {
@@ -4368,17 +4740,31 @@
         } else {
           txtPrimary.textContent = 'تأكيد الإجابة';
         }
-        btnSkip.style.display = isLast ? 'none' : 'inline-flex';
-        btnFinish.style.display = 'none';
-        btnBackRes.style.display = 'none';
-      } else {
-        btnPrimary.disabled = false;
-        txtPrimary.textContent = isLast ? 'إنهاء وعرض النتيجة' : 'السؤال التالي';
-        btnSkip.style.display = 'none';
-        btnFinish.style.display = isLast ? 'none' : 'inline-flex';
-        btnFinish.textContent = 'الملخص';
-        btnBackRes.style.display = 'none';
       }
+
+      const status = document.getElementById('answerStatus');
+      status.textContent = !revealDetails ? (done ? 'تم التأكيد' : '') :
+        item.isCorrect == null ? 'بلا إجابة' : item.isCorrect ? 'إجابة صحيحة' : 'إجابة خاطئة';
+      status.style.color = item.isCorrect == null ? '' : item.isCorrect ? 'var(--correct-text)' : 'var(--wrong-text)';
+
+      optsContainer.querySelectorAll('.option-row').forEach(row => {
+        const text = row.querySelector('.option-text');
+        const strike = row.querySelector('.strike-btn');
+        if (revealDetails) {
+          row.classList.remove('struck');
+          if (strike) strike.disabled = true;
+          return;
+        }
+        text.tabIndex = 0;
+        text.setAttribute('role','button');
+        text.setAttribute('aria-pressed',String(row.classList.contains('is-selected')));
+        if (strike) strike.setAttribute('aria-pressed',String(row.classList.contains('struck')));
+      });
+      studyBody.scrollTop = oldScroll;
+      const bank = studyBody.querySelector('.matching-bank');
+      if (bank) bank.scrollTop = oldBank;
+      if (focusIndex >= 0)
+        studyBody.querySelectorAll('.match-chip,.strike-btn,.option-text')[focusIndex]?.focus({preventScroll:true});
 
       // زر الشرح المنبثق
       const hasExpText = !!(q.explanation && q.explanation.trim());
@@ -4419,11 +4805,18 @@
       btnWr.classList.toggle('is-active-wrong', isWrongMarked);
       document.getElementById('txtToggleWrongManual').textContent = isWrongMarked ? 'في الأخطاء' : 'أخطاء';
 
+      btnWr.setAttribute('aria-pressed', String(isWrongMarked));
+      btnRev.setAttribute('aria-pressed', String(isFlagged));
       updateStudyTopCounters();
       renderNavigator();
     }
 
     function toggleStrikeOption(item, origIdx) {
+      if (session.submitted || item.evaluated) return;
+      if (item.selectedOrigIdx === origIdx) {
+        item.selectedOrigIdx = null;
+        item.confirmed = false;
+      }
       if (item.struck.has(origIdx)) item.struck.delete(origIdx);
       else item.struck.add(origIdx);
       renderCurrentQuestion();
@@ -4464,6 +4857,8 @@
       const item = session.items[session.currentIndex];
       const revealDetails = (session.mode === 'tutor' && item.evaluated) || session.submitted;
       if (revealDetails) return;
+      item.struck.delete(origIdx);
+      if (item.selectedOrigIdx !== origIdx) item.confirmed = false;
       item.selectedOrigIdx = origIdx;
       renderCurrentQuestion();
     }
@@ -4471,7 +4866,13 @@
     function confirmCurrentAnswer() {
       if (!session) return;
       const item = session.items[session.currentIndex];
-      if (session.mode !== 'tutor' || item.evaluated || session.submitted) return;
+      if (session.submitted || studyDone(item) || !isItemAnswered(item)) return;
+      studyCard.style.height = studyCard.getBoundingClientRect().height + 'px';
+      if (session.mode === 'exam') {
+        item.confirmed = true;
+        renderCurrentQuestion();
+        return;
+      }
 
       if (item.q.type === 'matching') {
         if (!isItemAnswered(item)) {
@@ -4495,6 +4896,9 @@
       if (!session || idx < 0 || idx >= session.items.length) return;
       closeExpModal();
       closeNoteModal();
+      studyCard.style.height = '';
+      const bank = studyBody.querySelector('.matching-bank');
+      if (bank) bank.scrollTop = 0;
       session.currentIndex = idx;
       renderCurrentQuestion();
       const sb = document.getElementById('qScrollBody');
@@ -4505,8 +4909,10 @@
       if (!session) return;
       if (session.currentIndex < session.items.length - 1) {
         goToQuestion(session.currentIndex + 1);
-      } else if (session.mode === 'tutor' && !session.isReviewingExam) {
-        finalizeSessionAndShowResults();
+      } else if (session.submitted) {
+        document.getElementById('btnBackToResults').click();
+      } else if (studyDone(session.items[session.currentIndex])) {
+        requestFinishSession();
       }
     }
 
@@ -4581,10 +4987,15 @@
       }
 
       explanationModal.classList.add('open');
+      explanationModal.querySelector('.modal-scroll-body').scrollTop = 0;
+      document.getElementById('btnCloseExpModal').focus({preventScroll:true});
     }
 
     function closeExpModal() {
-      if (explanationModal) explanationModal.classList.remove('open');
+      if (explanationModal.classList.contains('open')) {
+        explanationModal.classList.remove('open');
+        document.getElementById('btnOpenExpModal').focus({preventScroll:true});
+      }
     }
 
     function openNoteModal() {
@@ -4594,11 +5005,16 @@
       ta.value = appState.notes[qId] || '';
       document.getElementById('noteSavedBadge').classList.remove('show');
       noteModal.classList.add('open');
-      setTimeout(() => ta.focus(), 40);
+      ta.focus({preventScroll:true});
     }
 
     function closeNoteModal() {
-      if (noteModal) noteModal.classList.remove('open');
+      if (!noteModal.classList.contains('open')) return;
+      clearTimeout(noteSaveTimer);
+      saveState();
+      noteModal.classList.remove('open');
+      document.getElementById('btnOpenNoteModal').focus({preventScroll:true});
+      renderNavigator();
     }
 
     function renderNavigator() {
@@ -4614,7 +5030,7 @@
 
         if (navFilter === 'review' && !isFlagged) return;
         if (navFilter === 'wrong' && !(showEval && item.isCorrect === false)) return;
-        if (navFilter === 'unanswered' && isItemAnswered(item)) return;
+        if (navFilter === 'unanswered' && studyDone(item)) return;
 
         const btn = document.createElement('button');
         btn.type = 'button';
@@ -4623,9 +5039,15 @@
         if (showEval) {
           if (item.isCorrect === true) cls += ' correct';
           else if (item.isCorrect === false) cls += ' wrong';
-        } else if (isItemStarted(item)) {
+        } else if (item.confirmed) {
           cls += ' answered-exam';
         }
+        if (!showEval && !item.confirmed && isItemStarted(item)) cls += ' draft';
+        if (idx === session.currentIndex) btn.setAttribute('aria-current','step');
+        const state = showEval && item.isCorrect != null ? (item.isCorrect ? 'صحيح' : 'خطأ')
+          : studyDone(item) ? 'مؤكد' : isItemStarted(item) ? 'غير مؤكد' : 'بلا إجابة';
+        btn.title = `السؤال ${idx+1} · ${state}${isFlagged ? ' · للمراجعة' : ''}${hasNote ? ' · ملاحظة' : ''}`;
+        btn.setAttribute('aria-label',btn.title);
         btn.className = cls;
         btn.innerHTML = `
           ${idx + 1}
@@ -4638,23 +5060,21 @@
         });
         grid.appendChild(btn);
       });
+      followStudyMap();
     }
 
     // ==================== إنهاء الجلسة وعرض النتائج ====================
     function requestFinishSession() {
       if (!session) return;
-      const unanswered = session.items.filter(it => !isItemAnswered(it)).length;
-
-      if (session.mode === 'exam' && !session.submitted && unanswered > 0) {
-        openConfirmModal(
-          'إنهاء وتصحيح الامتحان',
-          `ما زال هناك ${unanswered} سؤال دون إجابة. هل تريد إنهاء الامتحان وتصحيحه الآن؟`,
-          'إنهاء وتصحيح',
-          () => finalizeSessionAndShowResults()
-        );
-      } else {
-        finalizeSessionAndShowResults();
-      }
+      if (session.submitted) return;
+      const exam = session.mode === 'exam';
+      const pending = session.items.filter(it => !studyDone(it)).length;
+      if (!exam && !pending) return finalizeSessionAndShowResults();
+      const detail = pending ? `عدد الأسئلة غير المؤكدة ${pending}. ` : '';
+      openConfirmModal(exam ? 'تسليم الامتحان' : 'إنهاء التدريب',
+        detail + (exam ? 'سيُصحَّح كل سؤال بدأت إجابته، بما فيه التوصيل غير المكتمل والاختيارات غير المؤكدة.' :
+          'ستُحتسب الإجابات المؤكدة فقط. هل تريد عرض النتيجة؟'),
+        exam ? 'تسليم وتصحيح' : 'عرض النتيجة', finalizeSessionAndShowResults);
     }
 
     function finalizeSessionAndShowResults() {
@@ -4666,7 +5086,7 @@
         for (const item of session.items) {
           if (!item.evaluated) {
             item.evaluated = true;
-            if (isItemStarted(item)) {
+            if (session.mode === 'exam' && isItemStarted(item)) {
               const payload = item.q.type === 'matching' ? [...item.selectedMap] : item.selectedOrigIdx;
               item.isCorrect = recordAnswerPersistently(item.q, payload);
             } else {
@@ -4727,6 +5147,9 @@
 
       const btnRetryWrong = document.getElementById('btnRetrySessionWrong');
       btnRetryWrong.style.display = wrong > 0 ? 'inline-flex' : 'none';
+      updateStudyTopCounters();
+      document.getElementById('btnTimerToggle').disabled = true;
+      document.getElementById('resultsPanel').scrollTop = 0;
 
       document.getElementById('mcqWorkspace').style.display = 'none';
       document.getElementById('resultsPanel').classList.add('visible');
@@ -4752,11 +5175,14 @@
     function openMobileNavigator() {
       document.getElementById('navigatorPanel').classList.add('open');
       document.getElementById('navBackdrop').classList.add('open');
+      applyNavCollapsedUI();
+      document.getElementById('btnCloseNavMobile').focus({preventScroll:true});
     }
 
     function closeMobileNavigator() {
       document.getElementById('navigatorPanel').classList.remove('open');
       document.getElementById('navBackdrop').classList.remove('open');
+      applyNavCollapsedUI();
     }
 
     function openConfirmModal(title, desc, confirmLabel, onConfirm) {
@@ -5030,14 +5456,36 @@
     document.getElementById('btnTimerToggle').addEventListener('click', () => {
       if (!session || session.submitted) return;
       session.paused = !session.paused;
+      document.getElementById('btnTimerToggle').setAttribute('aria-pressed', String(session.paused));
       showToast(session.paused ? 'تم إيقاف المؤقت مؤقتاً' : 'تم استئناف المؤقت');
     });
 
     document.getElementById('btnFontDec').addEventListener('click', () => stepFontSize(-1));
     document.getElementById('btnFontInc').addEventListener('click', () => stepFontSize(1));
 
+    for (const [panel,label] of [[explanationModal,'شرح الإجابة'], [noteModal,'ملاحظة شخصية']]) {
+      panel.setAttribute('role','dialog');
+      panel.setAttribute('aria-modal','true');
+      panel.setAttribute('aria-label',label);
+    }
+    let studyTabFocus = false;
+    document.addEventListener('pointerdown', () => { studyTabFocus = false; });
+    document.getElementById('studyTheme').addEventListener('click', toggleTheme);
+    studyDropdown.querySelectorAll('[data-step]').forEach(b =>
+      b.addEventListener('click', () => stepFontSize(Number(b.dataset.step))));
+    document.getElementById('qStem').addEventListener('click', e => {
+      if (e.target.matches('img')) {
+        e.preventDefault();
+        openLightbox(e.target.getAttribute('src'));
+      }
+    });
+    window.addEventListener('resize', () => { studyCard.style.height = ''; });
+    window.addEventListener('pagehide', () => {
+      if (noteModal.classList.contains('open')) saveState();
+    });
+
     function toggleNavigator() {
-      if (window.innerWidth >= 1040) {
+      if (wideStudy.matches) {
         appState.settings.navCollapsed = !appState.settings.navCollapsed;
         saveState();
         applyNavCollapsedUI();
@@ -5115,14 +5563,15 @@
       if (!session) return;
       const qId = session.items[session.currentIndex].q.id;
       const val = e.target.value;
+      if (val.trim()) appState.notes[qId] = val;
+      else delete appState.notes[qId];
+      document.getElementById('noteBadgeDot').classList.toggle('show', !!val.trim());
+      const badge = document.getElementById('noteSavedBadge');
+      badge.classList.remove('show');
       clearTimeout(noteSaveTimer);
       noteSaveTimer = setTimeout(() => {
-        if (val.trim()) appState.notes[qId] = val;
-        else delete appState.notes[qId];
         saveState();
-        document.getElementById('noteSavedBadge').classList.add('show');
-        document.getElementById('noteBadgeDot').classList.toggle('show', !!val.trim());
-        renderNavigator();
+        badge.classList.add('show');
       }, 280);
     });
 
@@ -5140,7 +5589,7 @@
     document.getElementById('btnPrimaryAction').addEventListener('click', () => {
       if (!session) return;
       const item = session.items[session.currentIndex];
-      if (session.mode === 'tutor' && !session.submitted && !item.evaluated) {
+      if (!session.submitted && !studyDone(item)) {
         confirmCurrentAnswer();
       } else {
         goNextQuestionOrFinish();
@@ -5161,7 +5610,7 @@
       session.currentIndex = 0;
       document.getElementById('resultsPanel').classList.remove('visible');
       document.getElementById('mcqWorkspace').style.display = '';
-      renderCurrentQuestion();
+      goToQuestion(0);
     });
 
     document.getElementById('btnRetrySessionWrong').addEventListener('click', () => {
@@ -5185,11 +5634,27 @@
 
     // اختصارات لوحة المفاتيح (تعمل حتى مع لوحة المفاتيح العربية عبر e.code)
     document.addEventListener('keydown', (e) => {
+      if (e.key === 'Tab' && viewStudy.classList.contains('active')) {
+        const layer = [lightbox, confirmModal, noteModal, explanationModal, studyMap]
+          .find(panel => panel.classList.contains('open'));
+        if (layer) {
+          const nodes = [...layer.querySelectorAll('button:enabled,textarea,[tabindex="0"]')]
+            .filter(node => node.getClientRects().length);
+          const edge = e.shiftKey ? nodes[0] : nodes[nodes.length - 1];
+          if (nodes.length && (document.activeElement === edge || !layer.contains(document.activeElement))) {
+            e.preventDefault();
+            nodes[e.shiftKey ? nodes.length - 1 : 0].focus();
+          }
+          return;
+        }
+      }
       if (e.key === 'Escape') {
         if (lightbox.classList.contains('open')) { closeLightbox(); return; }
         if (explanationModal.classList.contains('open')) { closeExpModal(); return; }
         if (noteModal.classList.contains('open')) { closeNoteModal(); return; }
         if (confirmModal.classList.contains('open')) { closeConfirmModal(); return; }
+        if (studyMap.classList.contains('open')) closeMobileNavigator();
+        closeAllDropdowns();
         return;
       }
 
@@ -5197,6 +5662,20 @@
       if (!viewStudy.classList.contains('active') || !session) return;
       if (document.activeElement && ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
       if (document.getElementById('resultsPanel').classList.contains('visible')) return;
+      if (e.altKey || e.metaKey || e.ctrlKey || e.isComposing) return;
+      if (e.key === 'Tab') { studyTabFocus = true; return; }
+      if (e.key !== 'Enter' && e.key !== ' ') studyTabFocus = false;
+      if (e.repeat && (e.key === 'Enter' || e.code.startsWith('Key'))) { e.preventDefault(); return; }
+      if (studyMap.classList.contains('open') && e.code !== 'KeyM') return;
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.matches?.('.option-text[role=button]')) {
+        e.preventDefault();
+        e.target.click();
+        document.getElementById('btnPrimaryAction').focus({preventScroll:true});
+        return;
+      }
+      if (studyTabFocus && e.key === 'Enter' && e.target.matches?.('summary,button') && e.target.id !== 'btnPrimaryAction') return;
+      if (explanationModal.classList.contains('open') && e.code !== 'KeyE') return;
+      if (noteModal.classList.contains('open') && e.code !== 'KeyN') return;
 
       if (e.code === 'KeyE') {
         if (explanationModal.classList.contains('open')) {
@@ -5245,17 +5724,12 @@
       }
 
       if (e.key === 'Enter') {
-        const item = session.items[session.currentIndex];
         e.preventDefault();
-        if (session.mode === 'tutor' && !session.submitted && !item.evaluated) {
-          if (isItemAnswered(item)) confirmCurrentAnswer();
-        } else {
-          goNextQuestionOrFinish();
-        }
+        document.getElementById('btnPrimaryAction').click();
         return;
       }
 
-      const num = parseInt(e.key, 10);
+      const num = Number(e.key.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
       if (num >= 1 && num <= 8) {
         const item = session.items[session.currentIndex];
         const revealDetails = (session.mode === 'tutor' && item.evaluated) || session.submitted;
