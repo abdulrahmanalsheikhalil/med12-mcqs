@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="dark" data-font="md">
+<html lang="ar" dir="rtl" data-theme="dark" data-font="md" data-ui="clinical">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -3648,6 +3648,417 @@ body.study-locked {
   body.study-locked * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
 </style>
+<style id="clinical-strict-theme">
+/* ==================== النمط الطبي الصارم (Strict Clinical Exam Mode) ==================== */
+[data-ui="clinical"][data-theme="dark"],
+[data-ui="clinical"] {
+  --bg-canvas: #0D1014;
+  --bg-surface: #11151B;
+  --bg-elevated: #171C24;
+  --bg-stage: #141921;
+  --bg-hover: #1E2530;
+
+  --border: #252E3C;
+  --border-strong: #39465B;
+
+  --text-primary: #E8EDF4;
+  --text-secondary: #97A4B6;
+  --text-muted: #697689;
+
+  --exam-bar-bg: #141B26;
+  --exam-bar-border: #263244;
+  --exam-bar-text: #EDF2F8;
+  --exam-bar-muted: #9AA8BC;
+  --exam-bar-hover: rgba(255, 255, 255, 0.08);
+  --exam-bar-correct: #64D198;
+  --exam-bar-wrong: #F08A90;
+
+  --btn-primary-bg: #2B5C9E;
+  --btn-primary-hover: #356DB8;
+  --btn-primary-text: #FFFFFF;
+
+  --accent-green: #2E9B63;
+  --accent-amber: #C98A2B;
+  --accent-red: #CC4B52;
+  --accent-blue: #4A90D9;
+
+  --correct-bg: rgba(46, 155, 99, 0.09);
+  --correct-border: #2E9B63;
+  --correct-hover: rgba(46, 155, 99, 0.14);
+  --correct-text: #5CCB8E;
+
+  --wrong-bg: rgba(204, 75, 82, 0.09);
+  --wrong-border: #CC4B52;
+  --wrong-hover: rgba(204, 75, 82, 0.14);
+  --wrong-text: #E67C82;
+
+  --review-bg: rgba(201, 138, 43, 0.10);
+  --review-border: #C98A2B;
+  --review-hover: rgba(201, 138, 43, 0.16);
+  --review-text: #E3B05C;
+
+  --select-bg: rgba(74, 144, 217, 0.11);
+  --select-border: #4A90D9;
+  --select-hover: rgba(74, 144, 217, 0.17);
+  --select-text: #8CC0F5;
+
+  --track: #1F2733;
+}
+
+[data-ui="clinical"][data-theme="light"] {
+  --bg-canvas: #F5F7FA;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #F1F4F8;
+  --bg-stage: #F6F8FB;
+  --bg-hover: #E7EDF4;
+
+  --border: #CBD5E1;
+  --border-strong: #94A3B8;
+
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+
+  --exam-bar-bg: #1B365D;
+  --exam-bar-border: #122642;
+  --exam-bar-text: #FFFFFF;
+  --exam-bar-muted: #CBD5E1;
+  --exam-bar-hover: rgba(255, 255, 255, 0.12);
+  --exam-bar-correct: #86EFAC;
+  --exam-bar-wrong: #FCA5A5;
+
+  --btn-primary-bg: #1B365D;
+  --btn-primary-hover: #132744;
+  --btn-primary-text: #FFFFFF;
+
+  --accent-green: #157347;
+  --accent-amber: #B45309;
+  --accent-red: #B02A37;
+  --accent-blue: #1D4ED8;
+
+  --correct-bg: #EDF7F1;
+  --correct-border: #157347;
+  --correct-hover: #DCF0E4;
+  --correct-text: #115E3A;
+
+  --wrong-bg: #FDF2F2;
+  --wrong-border: #B02A37;
+  --wrong-hover: #FBE4E4;
+  --wrong-text: #991B1B;
+
+  --review-bg: #FFFBEB;
+  --review-border: #B45309;
+  --review-hover: #FEF3C7;
+  --review-text: #92400E;
+
+  --select-bg: #EFF6FF;
+  --select-border: #1D4ED8;
+  --select-hover: #DBEAFE;
+  --select-text: #1E3A8A;
+
+  --track: #DCE3EC;
+}
+
+/* حواف معمارية حادة بدون أي ديكور أو انحناءات لينة */
+[data-ui="clinical"] :is(
+  .btn, .btn-primary, .subject-card, .lecture-card, .status-panel,
+  .dropdown-menu, .dropdown-item, .dropdown-tag, .filter-pills, .filter-pill,
+  .search-box input, .seg-control, .seg-btn, .toggle-chip, .lec-pill-btn,
+  .custom-dock, .results-panel, .res-stat-box, .res-breakdown, .toast,
+  .modal-card, .modal-close-x, .note-textarea, .q-image-wrap, .q-img-zoom-chip,
+  .matching-bank, .matching-bank-item, .matching-row, .match-chip, .matching-num,
+  .matching-letter-tag, .nav-cell, .count-badge, .select-box, .toggle-indicator
+) {
+  border-radius: 2px !important;
+  box-shadow: none !important;
+}
+
+[data-ui="clinical"] .btn:active:not(:disabled),
+[data-ui="clinical"] .btn-primary:active:not(:disabled) {
+  transform: none;
+}
+
+[data-ui="clinical"] .toggle-chip.active .toggle-indicator,
+[data-ui="clinical"] .lecture-card.selected .select-box {
+  background-color: var(--btn-primary-bg);
+  border-color: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+}
+
+/* شريط الامتحان المؤسسي العلوي */
+[data-ui="clinical"] #viewStudy .study-topbar {
+  background-color: var(--exam-bar-bg);
+  border-bottom: 1px solid var(--exam-bar-border);
+  color: var(--exam-bar-text);
+}
+[data-ui="clinical"] #viewStudy #studySessionTitle {
+  color: var(--exam-bar-text);
+  letter-spacing: 0;
+}
+[data-ui="clinical"] #viewStudy #studyModeBadge {
+  color: var(--exam-bar-muted);
+  border-right-color: rgba(255, 255, 255, 0.2);
+}
+[data-ui="clinical"] #viewStudy #studyModeBadge.exam-mode {
+  color: #FCD34D;
+  font-weight: 600;
+}
+[data-ui="clinical"] #viewStudy .topbar-ghost {
+  color: var(--exam-bar-muted);
+  border-radius: 2px;
+}
+[data-ui="clinical"] #viewStudy .topbar-ghost:hover:not(:disabled) {
+  background-color: var(--exam-bar-hover);
+  color: var(--exam-bar-text);
+}
+[data-ui="clinical"] #viewStudy .topbar-ghost.active {
+  background-color: var(--exam-bar-hover);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: var(--exam-bar-text);
+}
+[data-ui="clinical"] #viewStudy .study-meta-inline {
+  color: var(--exam-bar-muted);
+  border-left-color: rgba(255, 255, 255, 0.18);
+}
+[data-ui="clinical"] #viewStudy .study-meta-inline strong {
+  color: var(--exam-bar-text);
+}
+[data-ui="clinical"] #viewStudy #scCorrectWrap {
+  color: var(--exam-bar-correct) !important;
+}
+[data-ui="clinical"] #viewStudy #scWrongWrap {
+  color: var(--exam-bar-wrong) !important;
+}
+[data-ui="clinical"] #viewStudy .font-controls {
+  border-color: rgba(255, 255, 255, 0.22);
+  border-radius: 2px;
+}
+[data-ui="clinical"] #viewStudy .font-btn {
+  color: var(--exam-bar-text);
+}
+[data-ui="clinical"] #viewStudy .font-btn:hover {
+  background-color: var(--exam-bar-hover);
+}
+[data-ui="clinical"] #viewStudy .font-sep {
+  background-color: rgba(255, 255, 255, 0.22);
+}
+/* حماية القائمة المنسدلة داخل الشريط العلوي من ألوان الشريط */
+[data-ui="clinical"] #studyDropdown {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+}
+[data-ui="clinical"] #studyDropdown .dropdown-item {
+  color: var(--text-primary);
+}
+[data-ui="clinical"] #studyDropdown .font-btn {
+  color: var(--text-primary);
+  border-color: var(--border);
+}
+
+[data-ui="clinical"] #viewStudy .session-hairline {
+  height: 3px;
+  background-color: var(--border);
+}
+[data-ui="clinical"] #sessionHairlineFill {
+  background-color: var(--accent-blue);
+  opacity: 1;
+}
+
+/* ورقة الفحص الممتدة المتناظرة (بدون بطاقة عائمة في الفراغ) */
+[data-ui="clinical"] #viewStudy .mcq-main {
+  padding: 0;
+  background-color: var(--bg-surface);
+  align-items: stretch;
+  justify-content: flex-start;
+}
+[data-ui="clinical"] #viewStudy .question-card {
+  max-width: none;
+  height: 100%;
+  border: none;
+  border-radius: 0;
+  background-color: var(--bg-surface);
+}
+[data-ui="clinical"] #qScrollBody {
+  padding: 24px max(24px, calc((100% - 820px) / 2)) 24px;
+}
+[data-ui="clinical"] #viewStudy .q-header {
+  padding-bottom: 12px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+}
+[data-ui="clinical"] #qNumberBadge {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+[data-ui="clinical"] #qStem {
+  line-height: 1.82;
+  color: var(--text-primary);
+}
+
+/* قائمة الخيارات كسطور ورقة امتحان مسطّحة مفصولة بخطوط 1px دقيقة */
+[data-ui="clinical"] #optionsList:not(.tf-grid) {
+  gap: 0;
+  margin-top: 20px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+[data-ui="clinical"] #optionsList:not(.tf-grid) .option-row {
+  border: none;
+  border-bottom: 1px solid var(--border);
+  border-right: 3px solid transparent;
+  border-radius: 0;
+  padding: 11px 14px;
+  min-height: 50px;
+  background-color: transparent;
+  transition: background-color 0.08s linear, border-color 0.08s linear;
+}
+[data-ui="clinical"] #optionsList:not(.tf-grid) .option-row:last-child {
+  border-bottom: none;
+}
+[data-ui="clinical"] #optionsList:not(.tf-grid) .option-row:hover:not(.locked) {
+  background-color: var(--bg-elevated);
+  border-right-color: var(--border-strong);
+}
+[data-ui="clinical"] #optionsList .option-letter {
+  width: 24px;
+  height: 24px;
+  border-radius: 2px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+[data-ui="clinical"] #optionsList .option-row.is-selected,
+[data-ui="clinical"] #optionsList .option-row.exam-selected {
+  background-color: var(--select-bg);
+  border-right-color: var(--accent-blue);
+}
+[data-ui="clinical"] #optionsList .option-row.is-selected .option-letter,
+[data-ui="clinical"] #optionsList .option-row.exam-selected .option-letter {
+  background-color: var(--accent-blue);
+  border-color: var(--accent-blue);
+  color: #FFFFFF;
+}
+[data-ui="clinical"] #optionsList .option-row.is-correct {
+  background-color: var(--correct-bg);
+  border-right-color: var(--accent-green);
+}
+[data-ui="clinical"] #optionsList .option-row.is-correct .option-letter {
+  background-color: var(--accent-green);
+  border-color: var(--accent-green);
+  color: #FFFFFF;
+}
+[data-ui="clinical"] #optionsList .option-row.is-wrong {
+  background-color: var(--wrong-bg);
+  border-right-color: var(--accent-red);
+}
+[data-ui="clinical"] #optionsList .option-row.is-wrong .option-letter {
+  background-color: var(--accent-red);
+  border-color: var(--accent-red);
+  color: #FFFFFF;
+}
+[data-ui="clinical"] #optionsList .option-row.is-dimmed {
+  opacity: 0.62;
+}
+
+/* صح أم خطأ في النمط الطبي الصارم */
+[data-ui="clinical"] #optionsList.tf-grid {
+  gap: 10px;
+  margin-top: 20px;
+}
+[data-ui="clinical"] #optionsList.tf-grid .tf-option-row {
+  border: 1px solid var(--border);
+  border-right-width: 3px;
+  border-radius: 2px;
+}
+[data-ui="clinical"] #optionsList.tf-grid .tf-option-row.is-selected {
+  border-color: var(--select-border);
+  border-right-color: var(--accent-blue);
+}
+[data-ui="clinical"] #optionsList.tf-grid .tf-option-row.is-correct {
+  border-color: var(--correct-border);
+  border-right-color: var(--accent-green);
+}
+[data-ui="clinical"] #optionsList.tf-grid .tf-option-row.is-wrong {
+  border-color: var(--wrong-border);
+  border-right-color: var(--accent-red);
+}
+
+/* التوصيل في النمط الصارم */
+[data-ui="clinical"] #optionsList .match-chip.selected {
+  background-color: var(--accent-blue);
+  border-color: var(--accent-blue);
+  color: #FFFFFF;
+}
+
+/* شريط الإجراءات السفلي المثبّت بعرض الورقة ومحاذاة دقيقة */
+[data-ui="clinical"] #viewStudy .q-action-bar {
+  background-color: var(--bg-stage);
+  border-top: 1px solid var(--border);
+  padding: 10px max(24px, calc((100% - 820px) / 2)) max(10px, env(safe-area-inset-bottom));
+}
+[data-ui="clinical"] #btnPrimaryAction {
+  height: 36px;
+  min-width: 142px;
+  border-radius: 2px;
+}
+[data-ui="clinical"] #viewStudy .quiet-tool-btn {
+  border-radius: 2px;
+}
+
+/* خريطة الأسئلة الجانبية الصارمة */
+[data-ui="clinical"] #navigatorPanel {
+  background-color: var(--bg-stage);
+  border-right: 1px solid var(--border);
+}
+[data-ui="clinical"] #navGrid .nav-cell {
+  border-radius: 2px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border);
+  font-weight: 600;
+}
+[data-ui="clinical"] #navGrid .nav-cell.current {
+  border: 1.5px solid var(--accent-blue);
+  background-color: var(--select-bg);
+  color: var(--text-primary);
+}
+[data-ui="clinical"] #navGrid .nav-cell.correct {
+  border-bottom: 2.5px solid var(--accent-green);
+}
+[data-ui="clinical"] #navGrid .nav-cell.wrong {
+  border-bottom: 2.5px solid var(--accent-red);
+}
+[data-ui="clinical"] #navGrid .nav-cell.answered-exam {
+  border-bottom: 2.5px solid var(--accent-blue);
+}
+
+/* النوافذ المنبثقة الحادة والمتمركزة */
+[data-ui="clinical"] .study-locked :is(#explanationModal, #noteModal) {
+  backdrop-filter: none;
+  background-color: rgba(10, 15, 24, 0.56);
+}
+[data-ui="clinical"] .study-locked .modal-card:is(.modal-exp, .modal-note) {
+  border-radius: 2px;
+  border: 1px solid var(--border-strong);
+  animation: none;
+}
+[data-ui="clinical"] .study-locked .modal-head-bar {
+  background-color: var(--bg-stage);
+  border-bottom: 1px solid var(--border);
+}
+
+@media (max-width: 720px) {
+  [data-ui="clinical"] #qScrollBody {
+    padding: 14px 14px 16px;
+  }
+  [data-ui="clinical"] #viewStudy .q-action-bar {
+    padding: 9px 12px max(9px, env(safe-area-inset-bottom));
+  }
+}
+</style>
 </head>
 <body>
 
@@ -3675,6 +4086,13 @@ body.study-locked {
               <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="19" r="1.7"/></svg>
             </button>
             <div class="dropdown-menu" id="subjectsDropdown">
+              <button class="dropdown-item" id="menuToggleUiSubjects">
+                <span class="dropdown-item-main">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="1"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+                  <span>النمط الطبي الصارم</span>
+                </span>
+                <span class="dropdown-tag" id="tagUiStyleSubj">مفعّل</span>
+              </button>
               <button class="dropdown-item" id="menuToggleThemeSubjects">
                 <span class="dropdown-item-main">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -3750,6 +4168,13 @@ body.study-locked {
               <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="19" r="1.7"/></svg>
             </button>
             <div class="dropdown-menu" id="homeDropdown">
+              <button class="dropdown-item" id="menuToggleUiHome">
+                <span class="dropdown-item-main">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="1"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+                  <span>النمط الطبي الصارم</span>
+                </span>
+                <span class="dropdown-tag" id="tagUiStyleHome">مفعّل</span>
+              </button>
               <button class="dropdown-item" id="menuToggleThemeHome">
                 <span class="dropdown-item-main">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -3847,6 +4272,14 @@ body.study-locked {
         </div>
 
         <div class="config-group">
+          <span class="config-label">الواجهة:</span>
+          <div class="seg-control" id="cfgUiStyleGroup">
+            <button class="seg-btn" data-uistyle="default">قياسي</button>
+            <button class="seg-btn active" data-uistyle="clinical">طبي صارم</button>
+          </div>
+        </div>
+
+        <div class="config-group">
           <button class="toggle-chip" id="cfgHideSource">
             <span class="toggle-indicator">
               <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
@@ -3918,6 +4351,13 @@ body.study-locked {
                   <button class="font-btn" type="button" data-step="1" dir="ltr">A+</button>
                 </span>
               </div>
+              <button class="dropdown-item" id="menuToggleUiStudy">
+                <span class="dropdown-item-main">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="1"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+                  <span>النمط الطبي الصارم</span>
+                </span>
+                <span class="dropdown-tag" id="tagUiStyleStudy">مفعّل</span>
+              </button>
               <button class="dropdown-item" id="menuToggleHideSourceStudy">
                 <span class="dropdown-item-main">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
@@ -4165,7 +4605,8 @@ body.study-locked {
         hideSource: false,
         autoRemoveWrong: true,
         fontSize: 'md',
-        navCollapsed: false
+        navCollapsed: false,
+        uiStyle: 'clinical'     // 'default' | 'clinical'
       }
     };
 
@@ -4308,12 +4749,14 @@ body.study-locked {
               hideSource: !!parsed.settings?.hideSource,
               autoRemoveWrong: parsed.settings?.autoRemoveWrong !== undefined ? !!parsed.settings.autoRemoveWrong : true,
               fontSize: FONT_LEVELS.includes(parsed.settings?.fontSize) ? parsed.settings.fontSize : 'md',
-              navCollapsed: !!parsed.settings?.navCollapsed
+              navCollapsed: !!parsed.settings?.navCollapsed,
+              uiStyle: ['default', 'clinical'].includes(parsed.settings?.uiStyle) ? parsed.settings.uiStyle : 'clinical'
             }
           };
         }
       } catch (e) {}
       applyFontSize(appState.settings.fontSize);
+      applyUiStyle(appState.settings.uiStyle, false);
       syncSettingsUI();
     }
 
@@ -4335,6 +4778,21 @@ body.study-locked {
     function toggleTheme() {
       const cur = document.documentElement.getAttribute('data-theme') || 'dark';
       applyTheme(cur === 'dark' ? 'light' : 'dark');
+    }
+
+    function applyUiStyle(style, persist = true) {
+      const next = style === 'clinical' ? 'clinical' : 'default';
+      appState.settings.uiStyle = next;
+      document.documentElement.setAttribute('data-ui', next);
+      if (typeof studyCard !== 'undefined' && studyCard) studyCard.style.height = '';
+      if (persist) saveState();
+      syncSettingsUI();
+    }
+
+    function toggleUiStyle() {
+      const next = appState.settings.uiStyle === 'clinical' ? 'default' : 'clinical';
+      applyUiStyle(next);
+      showToast(next === 'clinical' ? 'تم تفعيل النمط الطبي الصارم' : 'تم التحويل إلى النمط القياسي');
     }
 
     function applyFontSize(level) {
@@ -4361,6 +4819,15 @@ body.study-locked {
         btn.classList.toggle('active', btn.dataset.shuffle === appState.settings.shuffle);
       });
       document.getElementById('cfgHideSource').classList.toggle('active', appState.settings.hideSource);
+
+      document.querySelectorAll('#cfgUiStyleGroup .seg-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.uistyle === appState.settings.uiStyle);
+      });
+
+      const uiTxt = appState.settings.uiStyle === 'clinical' ? 'مفعّل' : 'إيقاف';
+      document.getElementById('tagUiStyleSubj').textContent = uiTxt;
+      document.getElementById('tagUiStyleHome').textContent = uiTxt;
+      document.getElementById('tagUiStyleStudy').textContent = uiTxt;
 
       const autoTxt = appState.settings.autoRemoveWrong ? 'مفعّل' : 'إيقاف';
       document.getElementById('tagAutoRemoveSubj').textContent = autoTxt;
@@ -4574,6 +5041,7 @@ body.study-locked {
           };
           saveState();
           applyFontSize(appState.settings.fontSize);
+          applyUiStyle(appState.settings.uiStyle || 'clinical', false);
           syncSettingsUI();
           if (viewHome.classList.contains('active') && activeSubject) renderHome();
           else renderSubjects();
@@ -5839,6 +6307,16 @@ body.study-locked {
     document.getElementById('btnSubjectsMenu').addEventListener('click', (e) => { e.stopPropagation(); subjectsDropdown.classList.toggle('open'); });
     document.getElementById('btnHomeMenu').addEventListener('click', (e) => { e.stopPropagation(); homeDropdown.classList.toggle('open'); });
     document.getElementById('btnStudyMenu').addEventListener('click', (e) => { e.stopPropagation(); studyDropdown.classList.toggle('open'); });
+
+    ['menuToggleUiSubjects', 'menuToggleUiHome', 'menuToggleUiStudy'].forEach(id => {
+      document.getElementById(id).addEventListener('click', () => { toggleUiStyle(); closeAllDropdowns(); });
+    });
+
+    document.querySelectorAll('#cfgUiStyleGroup .seg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        applyUiStyle(btn.dataset.uistyle);
+      });
+    });
 
     ['menuToggleThemeSubjects', 'menuToggleThemeHome', 'menuToggleThemeStudy'].forEach(id => {
       document.getElementById(id).addEventListener('click', () => { toggleTheme(); closeAllDropdowns(); });
